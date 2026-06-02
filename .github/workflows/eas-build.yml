@@ -1,0 +1,80 @@
+# Build a new APK only when native-affecting files change.
+# EAS Cloud takes 15-30 min on the free tier; this workflow kicks off
+# the build and exits immediately (--no-wait), so we don't burn GH minutes.
+# You'll get an email + a build page at expo.dev when it's done.
+
+name: EAS Build (new APK)
+
+on:
+  # Auto-trigger when native config or deps change
+  push:
+    branches: [main]
+    paths:
+      - 'app.json'
+      - 'app.config.*'
+      - 'eas.json'
+      - 'babel.config.js'
+      - 'metro.config.js'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'native/**'
+      - 'assets/fonts/**'
+      - 'assets/logo.png'
+
+  # Manual trigger — pick profile from GH UI: Actions tab → EAS Build → Run workflow
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: 'EAS build profile'
+        required: true
+        default: 'development'
+        type: choice
+        options:
+          - development
+          - preview
+          - production
+
+concurrency:
+  group: eas-build-${{ github.ref }}-${{ inputs.profile || 'auto' }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.18.0'
+          cache: 'npm'
+
+      - name: Setup EAS CLI
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Regenerate Drizzle migrations
+        run: npm run db:generate
+
+      - name: Kick off cloud build (no-wait)
+        run: |
+          PROFILE="${{ github.event.inputs.profile || 'development' }}"
+          echo "Building profile: $PROFILE"
+          eas build \
+            --profile "$PROFILE" \
+            --platform android \
+            --non-interactive \
+            --no-wait
+
+      - name: Summary
+        run: |
+          echo "Build queued. Watch progress at:" >> $GITHUB_STEP_SUMMARY
+          echo "https://expo.dev/accounts/<your-org>/projects/taco/builds" >> $GITHUB_STEP_SUMMARY

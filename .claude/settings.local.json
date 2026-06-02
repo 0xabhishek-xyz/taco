@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($paths = @\\(\"C:\\\\Program Files\\\\Git\\\\bin\\\\bash.exe\", \"C:\\\\Program Files \\(x86\\)\\\\Git\\\\bin\\\\bash.exe\", \"$env:LOCALAPPDATA\\\\Programs\\\\Git\\\\bin\\\\bash.exe\", \"$env:USERPROFILE\\\\AppData\\\\Local\\\\Programs\\\\Git\\\\bin\\\\bash.exe\"\\); foreach \\($p in $paths\\) { if \\(Test-Path $p\\) { Write-Output \"FOUND: $p\" } }; $cmd = Get-Command git -ErrorAction SilentlyContinue; if \\($cmd\\) { Write-Output \"git.exe path: $\\($cmd.Source\\)\" })",
+      "PowerShell([System.Environment]::SetEnvironmentVariable\\(\"CLAUDE_CODE_GIT_BASH_PATH\", \"D:\\\\Git\\\\bin\\\\bash.exe\", \"User\"\\); Write-Output \"Set CLAUDE_CODE_GIT_BASH_PATH \\(User\\) =\"; [System.Environment]::GetEnvironmentVariable\\(\"CLAUDE_CODE_GIT_BASH_PATH\", \"User\"\\))",
+      "WebFetch(domain:github.com)",
+      "Bash(npm --version)",
+      "Bash(git --version)",
+      "Bash(ls /tmp/ui-ux-pro-max-skill/src/ui-ux-pro-max/ 2>&1 | head -30 && echo \"---SKILL.md exists?---\" && ls -la /tmp/ui-ux-pro-max-skill/src/ui-ux-pro-max/SKILL.md 2>&1)",
+      "Read(//tmp/**)",
+      "Bash(rm -rf .claude/skills/ui-ux-pro-max)",
+      "Bash(mkdir -p .claude/skills/ui-ux-pro-max)",
+      "Bash(cp /tmp/ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max/SKILL.md .claude/skills/ui-ux-pro-max/SKILL.md)",
+      "Bash(cp -rL /tmp/ui-ux-pro-max-skill/src/ui-ux-pro-max/data .claude/skills/ui-ux-pro-max/data)",
+      "Bash(cp -rL /tmp/ui-ux-pro-max-skill/src/ui-ux-pro-max/scripts .claude/skills/ui-ux-pro-max/scripts)",
+      "Read(//d/d/claude projects/Taco/.claude/skills/ui-ux-pro-max/**)",
+      "WebSearch"
+    ]
+  }
+}

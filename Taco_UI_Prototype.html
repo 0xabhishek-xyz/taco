@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taco — UI Prototype v0.1 (Pending Stack · Card Detail · Notification)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  :root {
+    /* Surface */
+    --bg-canvas: #EFE7D2;        /* page canvas */
+    --bg-app: #F4EFE2;           /* app background — warm cream */
+    --surface-low: #FBFAF6;
+    --surface-high: #FFFFFF;
+
+    /* Brand */
+    --brand-deep: #1E3A2E;       /* forest, near-black warm */
+    --brand-deep-soft: #2C4A3D;
+    --ink: #1F1A12;              /* primary text on cream */
+    --ink-muted: #6E6655;
+    --ink-faint: #9C9482;
+
+    /* Accents */
+    --accent: #C7E152;           /* chartreuse-lime — energy */
+    --accent-hover: #B5CE3F;
+    --highlight: #F5D547;        /* buttery yellow — codes, breach */
+
+    /* Bucket identity */
+    --personal: #9BB1E2;         /* soft slate blue */
+    --personal-ink: #4862A0;
+    --business: #3D6B5A;         /* mature green, distinct from brand deep */
+    --business-ink: #214B3D;
+
+    /* Status (no orange — warning leans gold) */
+    --success: #5FA77B;
+    --warning: #D9A92E;
+    --error: #D26464;
+
+    /* Lines */
+    --line-soft: #E5DFD0;
+    --line-mid: #C8C0AA;
+
+    /* Stack card pastels (6 — peach removed because it reads orange) */
+    --card-butter:   #FFF3C4;
+    --card-mint:     #D9EBD5;
+    --card-blush:    #F5D2D8;
+    --card-sage:     #CFD8B5;
+    --card-lavender: #E0D6F0;
+    --card-sky:      #CFE5EE;
+  }
+
+  html, body { background: var(--bg-canvas); }
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink);
+    font-feature-settings: 'tnum' 1, 'cv11' 1;
+    letter-spacing: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .num { font-feature-settings: 'tnum' 1; font-variant-numeric: tabular-nums; }
+  .micro { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
+
+  /* Phone frame */
+  .phone {
+    width: 375px;
+    height: 812px;
+    border-radius: 48px;
+    background: #0F0E0C;
+    padding: 12px;
+    box-shadow:
+      0 4px 8px rgba(20, 15, 5, 0.10),
+      0 16px 32px rgba(20, 15, 5, 0.12),
+      0 40px 80px rgba(20, 15, 5, 0.16),
+      inset 0 0 0 2px rgba(255,255,255,0.04);
+    position: relative;
+  }
+  .phone .screen {
+    width: 100%; height: 100%;
+    border-radius: 36px;
+    overflow: hidden;
+    position: relative;
+    background: var(--bg-app);
+  }
+  .phone .notch {
+    position: absolute;
+    top: 16px; left: 50%; transform: translateX(-50%);
+    width: 110px; height: 26px; background: #0F0E0C;
+    border-radius: 0 0 16px 16px;
+    z-index: 40;
+  }
+  .phone .home-indicator {
+    position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+    width: 120px; height: 4px; border-radius: 99px;
+    background: rgba(20,15,5,0.35);
+    z-index: 40;
+  }
+  .status-bar {
+    height: 44px; padding: 12px 20px 0;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; font-weight: 600;
+  }
+
+  /* Shadows */
+  .shadow-card {
+    box-shadow:
+      0 1px 2px rgba(40, 30, 10, 0.06),
+      0 4px 12px rgba(40, 30, 10, 0.05),
+      0 16px 32px rgba(40, 30, 10, 0.04);
+  }
+  .shadow-card-hi {
+    box-shadow:
+      0 2px 4px rgba(40, 30, 10, 0.08),
+      0 8px 20px rgba(40, 30, 10, 0.06),
+      0 24px 56px rgba(40, 30, 10, 0.08);
+  }
+  .shadow-cta {
+    box-shadow:
+      0 4px 12px rgba(199, 225, 82, 0.40),
+      0 0 0 1px rgba(199, 225, 82, 0.20);
+  }
+
+  /* Card pastels */
+  .card-sage     { background: var(--card-sage); }
+  .card-butter   { background: var(--card-butter); }
+  .card-mint     { background: var(--card-mint); }
+  .card-blush    { background: var(--card-blush); }
+  .card-lavender { background: var(--card-lavender); }
+  .card-sky      { background: var(--card-sky); }
+
+  /* Pending Stack underlying cards */
+  .stack-card { position: absolute; left: 0; right: 0; border-radius: 28px; }
+
+  /* The top card */
+  .top-card {
+    border-radius: 28px;
+    padding: 24px;
+  }
+
+  /* Chips */
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 28px; padding: 0 12px;
+    border-radius: 99px;
+    font-size: 12px; font-weight: 600;
+    background: rgba(255,255,255,0.55);
+    color: var(--brand-deep);
+    backdrop-filter: blur(8px);
+  }
+  .chip-solid { background: var(--brand-deep); color: var(--accent); }
+  .chip-warn  { background: var(--highlight); color: var(--brand-deep); }
+
+  /* Bucket toggle */
+  .toggle {
+    display: inline-flex; padding: 4px;
+    background: rgba(30, 26, 18, 0.06);
+    border-radius: 99px;
+  }
+  .toggle button {
+    height: 36px; padding: 0 18px; border-radius: 99px;
+    font-weight: 600; font-size: 14px;
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--ink-muted);
+    transition: all 180ms ease-out;
+  }
+  .toggle button.active.personal { background: var(--personal); color: white; }
+  .toggle button.active.business { background: var(--business); color: white; }
+
+  /* Action FABs at bottom of pending card */
+  .fab {
+    width: 56px; height: 56px; border-radius: 99px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .fab-confirm {
+    background: var(--accent);
+    color: var(--brand-deep);
+    box-shadow:
+      0 4px 12px rgba(199, 225, 82, 0.45),
+      0 0 0 1px rgba(199, 225, 82, 0.30);
+  }
+  .fab-dismiss {
+    background: rgba(255,255,255,0.85);
+    color: var(--error);
+    border: 1.5px solid rgba(210, 100, 100, 0.25);
+  }
+  .fab-edit {
+    background: rgba(255,255,255,0.85);
+    color: var(--brand-deep);
+  }
+
+  /* Tier dot */
+  .tier-dot { width: 6px; height: 6px; border-radius: 99px; }
+  .tier-apprentice { background: var(--ink-muted); }
+  .tier-journeyman { background: var(--personal); }
+  .tier-trusted { background: var(--business); }
+  .tier-master { background: var(--accent); }
+
+  /* Lock screen styling */
+  .lockscreen {
+    background:
+      radial-gradient(120% 80% at 50% 0%, #4F5C46 0%, #1E2520 50%, #0F1310 100%);
+    color: white;
+  }
+
+  /* Page layout */
+  .panel-label {
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    font-weight: 700; color: var(--ink-muted);
+  }
+
+  /* Strike-through transaction (used in card detail) */
+  .strike { position: relative; }
+  .strike::after {
+    content: ''; position: absolute; left: 0; right: 0; top: 50%;
+    border-top: 2px solid var(--error);
+  }
+
+  /* Tooltip */
+  .tip {
+    position: absolute;
+    background: var(--brand-deep);
+    color: var(--accent);
+    font-size: 11px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-weight: 500;
+    white-space: nowrap;
+    z-index: 50;
+  }
+  .tip::before {
+    content: ''; position: absolute;
+    border: 6px solid transparent;
+  }
+</style>
+</head>
+<body class="min-h-screen">
+
+<div class="max-w-[1400px] mx-auto px-6 py-10">
+
+  <!-- Header -->
+  <header class="mb-10">
+    <div class="flex items-baseline gap-3 mb-2">
+      <h1 class="text-4xl font-extrabold tracking-tight" style="color: var(--brand-deep)">Taco</h1>
+      <span class="text-lg" style="color: var(--ink-muted)">·  UI Prototype v0.1</span>
+    </div>
+    <p class="text-base max-w-3xl" style="color: var(--ink-muted)">
+      Three hero screens that lock the design direction for the killer interaction. Cream warm light, no orange, no dark-luxe, no emoji-as-icons. Visual decisions to refine with a real designer at Milestone 1 — but the system is anchored here.
+    </p>
+  </header>
+
+  <!-- Phones row -->
+  <section class="grid grid-cols-1 md:grid-cols-3 gap-12 justify-items-center mb-16">
+
+    <!-- ============================================================== -->
+    <!-- SCREEN 1: PENDING CARDS STACK                                   -->
+    <!-- ============================================================== -->
+    <div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="home-indicator"></div>
+
+        <div class="screen flex flex-col" style="background: var(--bg-app)">
+
+          <!-- Status bar -->
+          <div class="status-bar" style="color: var(--brand-deep)">
+            <span class="num">9:30</span>
+            <span class="flex items-center gap-1">
+              <i data-lucide="signal" class="w-3.5 h-3.5"></i>
+              <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+              <i data-lucide="battery-full" class="w-4 h-4"></i>
+            </span>
+          </div>
+
+          <!-- App bar -->
+          <div class="px-5 pt-2 pb-3 flex items-center justify-between">
+            <button class="w-9 h-9 rounded-full flex items-center justify-center" style="background: rgba(30,26,18,0.05)">
+              <i data-lucide="chevron-left" class="w-5 h-5" style="color: var(--brand-deep)"></i>
+            </button>
+            <div class="text-center">
+              <div class="text-xs font-semibold tracking-wide" style="color: var(--ink-muted)">PENDING</div>
+              <div class="text-[15px] font-bold num" style="color: var(--brand-deep)">1 of 4</div>
+            </div>
+            <button class="w-9 h-9 rounded-full flex items-center justify-center" style="background: rgba(30,26,18,0.05)">
+              <i data-lucide="more-horizontal" class="w-5 h-5" style="color: var(--brand-deep)"></i>
+            </button>
+          </div>
+
+          <!-- Greeting strip -->
+          <div class="px-5 pb-2 flex items-center justify-between">
+            <div>
+              <div class="text-[22px] font-bold leading-tight" style="color: var(--brand-deep)">4 waiting on you</div>
+              <div class="text-[13px]" style="color: var(--ink-muted)">Swipe to confirm — or tap to edit</div>
+            </div>
+          </div>
+
+          <!-- The card stack -->
+          <div class="relative flex-1 px-5 mt-2">
+
+            <!-- Background card 4 (deepest, mostly hidden) -->
+            <div class="stack-card card-sky shadow-card"
+                 style="top: 36px; height: 380px; transform: scale(0.86) rotate(-4deg); opacity: 0.6;">
+            </div>
+
+            <!-- Background card 3 -->
+            <div class="stack-card card-lavender shadow-card"
+                 style="top: 26px; height: 380px; transform: scale(0.91) rotate(2.5deg); opacity: 0.78;">
+            </div>
+
+            <!-- Background card 2 -->
+            <div class="stack-card card-butter shadow-card"
+                 style="top: 16px; height: 380px; transform: scale(0.95) rotate(-1.5deg); opacity: 0.9;">
+            </div>
+
+            <!-- Top card (the active one) -->
+            <div class="stack-card card-sage shadow-card-hi top-card"
+                 style="top: 4px; height: 380px;">
+
+              <!-- Card header — merchant chip + tier dot -->
+              <div class="flex items-center justify-between mb-5">
+                <div class="chip">
+                  <i data-lucide="fuel" class="w-3.5 h-3.5"></i>
+                  HP Petrol
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="tier-dot tier-trusted"></span>
+                  <span class="text-[11px] font-semibold" style="color: var(--brand-deep)">TRUSTED</span>
+                </div>
+              </div>
+
+              <!-- Amount -->
+              <div class="mb-1">
+                <div class="text-[15px] font-medium" style="color: var(--ink-muted)">You paid</div>
+              </div>
+              <div class="mb-6 flex items-baseline gap-2">
+                <span class="text-[56px] font-extrabold leading-none num tracking-tight" style="color: var(--brand-deep)">₹670</span>
+              </div>
+
+              <!-- Merchant + suggested category -->
+              <div class="mb-5">
+                <div class="text-[19px] font-bold" style="color: var(--brand-deep)">HP Petrol Pump · Andheri</div>
+                <div class="text-[13px] mt-0.5" style="color: var(--brand-deep-soft)">UPI · ICICI ••4521 · 9:28 AM</div>
+              </div>
+
+              <!-- Bucket toggle -->
+              <div class="mb-5">
+                <div class="micro mb-2" style="color: var(--brand-deep-soft)">Bucket</div>
+                <div class="toggle">
+                  <button class="active personal">
+                    <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                    Personal
+                  </button>
+                  <button>
+                    <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
+                    Business
+                  </button>
+                </div>
+              </div>
+
+              <!-- Insight pill -->
+              <div class="flex items-center gap-2 text-[12px] font-medium" style="color: var(--brand-deep-soft)">
+                <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+                <span>63% of your Fuel budget so far</span>
+              </div>
+
+            </div>
+
+            <!-- Tap-to-edit hint floating between card and FABs -->
+            <div class="absolute" style="top: 396px; left: 50%; transform: translateX(-50%); font-size: 11px; color: var(--ink-faint); font-weight: 500;">
+              <i data-lucide="hand" class="inline w-3 h-3 mr-1" style="vertical-align: -2px;"></i>
+              Tap card to edit
+            </div>
+
+            <!-- Action FABs -->
+            <div class="absolute" style="top: 432px; left: 0; right: 0; padding: 0 24px; display: flex; justify-content: space-between; align-items: center;">
+              <div class="flex flex-col items-center gap-1">
+                <button class="fab fab-dismiss">
+                  <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+                <span class="text-[10px] font-semibold tracking-wide" style="color: var(--ink-muted)">NOT MINE</span>
+              </div>
+              <div class="flex flex-col items-center gap-1">
+                <button class="fab fab-edit">
+                  <i data-lucide="pencil" class="w-5 h-5"></i>
+                </button>
+                <span class="text-[10px] font-semibold tracking-wide" style="color: var(--ink-muted)">EDIT</span>
+              </div>
+              <div class="flex flex-col items-center gap-1">
+                <button class="fab fab-confirm">
+                  <i data-lucide="check" class="w-7 h-7" style="stroke-width: 2.5"></i>
+                </button>
+                <span class="text-[10px] font-bold tracking-wide" style="color: var(--brand-deep)">GOT IT</span>
+              </div>
+            </div>
+
+            <!-- Progress dots -->
+            <div class="absolute" style="bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px;">
+              <span class="w-6 h-1.5 rounded-full" style="background: var(--brand-deep)"></span>
+              <span class="w-1.5 h-1.5 rounded-full" style="background: var(--line-mid)"></span>
+              <span class="w-1.5 h-1.5 rounded-full" style="background: var(--line-mid)"></span>
+              <span class="w-1.5 h-1.5 rounded-full" style="background: var(--line-mid)"></span>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+      <div class="mt-5 text-center">
+        <div class="font-bold text-[15px]" style="color: var(--brand-deep)">1. Pending Cards Stack</div>
+        <div class="text-[13px] mt-0.5" style="color: var(--ink-muted)">Auto-launches when ≥3 pending</div>
+      </div>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- SCREEN 2: CARD DETAIL / EDIT                                    -->
+    <!-- ============================================================== -->
+    <div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="home-indicator"></div>
+
+        <div class="screen flex flex-col" style="background: var(--bg-app)">
+
+          <div class="status-bar" style="color: var(--brand-deep)">
+            <span class="num">9:30</span>
+            <span class="flex items-center gap-1">
+              <i data-lucide="signal" class="w-3.5 h-3.5"></i>
+              <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+              <i data-lucide="battery-full" class="w-4 h-4"></i>
+            </span>
+          </div>
+
+          <!-- App bar -->
+          <div class="px-5 pt-2 pb-4 flex items-center justify-between">
+            <button class="w-9 h-9 rounded-full flex items-center justify-center" style="background: rgba(30,26,18,0.05)">
+              <i data-lucide="x" class="w-5 h-5" style="color: var(--brand-deep)"></i>
+            </button>
+            <div class="text-[15px] font-bold" style="color: var(--brand-deep)">Edit transaction</div>
+            <button class="w-9 h-9 rounded-full flex items-center justify-center" style="background: rgba(30,26,18,0.05)">
+              <i data-lucide="trash-2" class="w-5 h-5" style="color: var(--error)"></i>
+            </button>
+          </div>
+
+          <!-- Scrollable content -->
+          <div class="flex-1 overflow-hidden px-5 pb-4">
+
+            <!-- Top card — same sage, more compact -->
+            <div class="card-sage rounded-3xl p-5 shadow-card mb-5">
+              <div class="flex items-center justify-between mb-3">
+                <div class="chip">
+                  <i data-lucide="fuel" class="w-3.5 h-3.5"></i>
+                  HP Petrol
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="tier-dot tier-trusted"></span>
+                  <span class="text-[11px] font-semibold" style="color: var(--brand-deep)">TRUSTED</span>
+                </div>
+              </div>
+              <div class="flex items-baseline gap-2 mb-1">
+                <span class="text-[44px] font-extrabold leading-none num tracking-tight" style="color: var(--brand-deep)">₹670</span>
+                <i data-lucide="pencil" class="w-4 h-4 ml-1" style="color: var(--ink-muted)"></i>
+              </div>
+              <div class="text-[14px] font-medium mt-1" style="color: var(--brand-deep-soft)">HP Petrol Pump · Andheri  ·  9:28 AM</div>
+            </div>
+
+            <!-- Bucket -->
+            <div class="mb-5">
+              <div class="micro mb-2" style="color: var(--ink-muted)">Bucket</div>
+              <div class="toggle" style="width: 100%;">
+                <button class="active personal flex-1 justify-center">
+                  <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                  Personal
+                </button>
+                <button class="flex-1 justify-center">
+                  <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
+                  Business
+                </button>
+              </div>
+            </div>
+
+            <!-- Category -->
+            <div class="mb-5">
+              <div class="micro mb-2" style="color: var(--ink-muted)">Category</div>
+              <div class="flex flex-wrap gap-2">
+                <button class="px-3 py-1.5 rounded-full text-[12px] font-semibold flex items-center gap-1.5" style="background: var(--brand-deep); color: var(--accent);">
+                  <i data-lucide="fuel" class="w-3 h-3"></i>
+                  Fuel
+                </button>
+                <button class="px-3 py-1.5 rounded-full text-[12px] font-semibold flex items-center gap-1.5" style="background: rgba(30,26,18,0.06); color: var(--brand-deep);">
+                  <i data-lucide="car" class="w-3 h-3"></i>
+                  Transport
+                </button>
+                <button class="px-3 py-1.5 rounded-full text-[12px] font-semibold flex items-center gap-1.5" style="background: rgba(30,26,18,0.06); color: var(--brand-deep);">
+                  <i data-lucide="utensils" class="w-3 h-3"></i>
+                  Food
+                </button>
+                <button class="px-3 py-1.5 rounded-full text-[12px] font-semibold flex items-center gap-1.5" style="background: rgba(30,26,18,0.06); color: var(--brand-deep);">
+                  <i data-lucide="shopping-bag" class="w-3 h-3"></i>
+                  Shopping
+                </button>
+                <button class="px-3 py-1.5 rounded-full text-[12px] font-semibold flex items-center gap-1.5" style="background: rgba(30,26,18,0.06); color: var(--brand-deep);">
+                  <i data-lucide="plus" class="w-3 h-3"></i>
+                  More
+                </button>
+              </div>
+            </div>
+
+            <!-- Reimbursable / business code section — shown as inactive because Personal is selected -->
+            <div class="mb-5 rounded-2xl p-4" style="background: rgba(30,26,18,0.03); border: 1px dashed var(--line-mid);">
+              <div class="flex items-center gap-2 mb-1">
+                <i data-lucide="briefcase" class="w-4 h-4" style="color: var(--ink-faint)"></i>
+                <span class="text-[12px] font-semibold" style="color: var(--ink-muted)">Business options</span>
+              </div>
+              <div class="text-[12px]" style="color: var(--ink-faint)">Switch to Business to add a code or bill back to a client.</div>
+            </div>
+
+            <!-- Note -->
+            <div class="mb-5">
+              <div class="micro mb-2" style="color: var(--ink-muted)">Note  ·  optional</div>
+              <div class="rounded-2xl p-4 text-[14px]" style="background: var(--surface-low); border: 1px solid var(--line-soft); color: var(--ink-faint)">
+                Add a note…
+              </div>
+            </div>
+
+            <!-- Trust ladder peek -->
+            <div class="mb-2 rounded-2xl p-4 flex items-center gap-3" style="background: var(--surface-low); border: 1px solid var(--line-soft);">
+              <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background: var(--card-mint)">
+                <i data-lucide="sparkles" class="w-4 h-4" style="color: var(--business-ink)"></i>
+              </div>
+              <div class="flex-1">
+                <div class="text-[12px] font-bold" style="color: var(--brand-deep)">I’ve learned HP Petrol</div>
+                <div class="text-[11px]" style="color: var(--ink-muted)">14 confirms in a row. Future ₹500–800 will silent-log.</div>
+              </div>
+              <button class="text-[11px] font-semibold" style="color: var(--ink-muted)">Reset</button>
+            </div>
+
+          </div>
+
+          <!-- Sticky Save -->
+          <div class="px-5 pb-6 pt-3" style="background: linear-gradient(180deg, rgba(244,239,226,0) 0%, var(--bg-app) 30%);">
+            <button class="w-full h-[52px] rounded-full font-bold text-[15px] flex items-center justify-center gap-2 shadow-cta" style="background: var(--accent); color: var(--brand-deep);">
+              <i data-lucide="check" class="w-5 h-5" style="stroke-width: 2.5"></i>
+              Save changes
+            </button>
+          </div>
+
+        </div>
+      </div>
+      <div class="mt-5 text-center">
+        <div class="font-bold text-[15px]" style="color: var(--brand-deep)">2. Card detail · edit</div>
+        <div class="text-[13px] mt-0.5" style="color: var(--ink-muted)">Tap any card to inspect or change</div>
+      </div>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- SCREEN 3: ANDROID RICH NOTIFICATION                             -->
+    <!-- ============================================================== -->
+    <div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="home-indicator"></div>
+
+        <div class="screen flex flex-col lockscreen">
+
+          <!-- Status bar -->
+          <div class="status-bar" style="color: rgba(255,255,255,0.92)">
+            <span class="num">9:28</span>
+            <span class="flex items-center gap-1">
+              <i data-lucide="signal" class="w-3.5 h-3.5"></i>
+              <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+              <i data-lucide="battery-full" class="w-4 h-4"></i>
+            </span>
+          </div>
+
+          <!-- Lock screen clock area -->
+          <div class="px-6 pt-6 pb-2 text-white">
+            <div class="text-[15px] font-medium opacity-75 mb-2">Saturday · 23 May</div>
+            <div class="text-[88px] font-extrabold leading-none tracking-tight num">9:28</div>
+          </div>
+
+          <!-- Notification card -->
+          <div class="px-3 mt-8">
+            <div class="rounded-3xl overflow-hidden shadow-card-hi" style="background: rgba(255,255,255,0.97); backdrop-filter: blur(12px);">
+
+              <!-- Notification top row -->
+              <div class="px-4 pt-4 pb-3 flex items-center gap-2.5">
+                <!-- Monochrome Taco silhouette -->
+                <div class="w-7 h-7 rounded-md flex items-center justify-center" style="background: var(--brand-deep);">
+                  <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent)">
+                    <path d="M4 13 C 4 8, 8 5, 12 5 C 16 5, 20 8, 20 13"/>
+                    <path d="M4 13 L 20 13"/>
+                    <circle cx="9" cy="10" r="0.8" fill="currentColor"/>
+                    <circle cx="13" cy="9" r="0.8" fill="currentColor"/>
+                    <circle cx="16" cy="10.5" r="0.8" fill="currentColor"/>
+                  </svg>
+                </div>
+                <div class="flex-1 text-[12px] font-semibold" style="color: var(--ink-muted)">Taco  ·  just now</div>
+                <button class="text-[11px] font-semibold" style="color: var(--ink-faint)">⌄</button>
+              </div>
+
+              <!-- Notification body -->
+              <div class="px-4 pb-3">
+                <div class="text-[15px] font-bold mb-1.5" style="color: var(--brand-deep)">You paid ₹670 at HP Petrol</div>
+                <div class="text-[13px] leading-snug" style="color: var(--ink-muted)">
+                  <span class="font-semibold" style="color: var(--brand-deep)">Fuel</span>  ·  <span style="color: var(--personal-ink); font-weight: 600;">Personal</span>  ·  ICICI ••4521
+                </div>
+
+                <!-- Inline bucket toggle (low-confidence variant would show; mid-confidence keeps it inline) -->
+                <div class="mt-3 inline-flex items-center gap-1 p-1 rounded-full" style="background: rgba(30,26,18,0.04);">
+                  <button class="px-3 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5" style="background: var(--personal); color: white;">
+                    <i data-lucide="user" class="w-3 h-3"></i>
+                    Personal
+                  </button>
+                  <button class="px-3 py-1 rounded-full text-[11px] font-semibold flex items-center gap-1.5" style="color: var(--ink-muted);">
+                    <i data-lucide="briefcase" class="w-3 h-3"></i>
+                    Business
+                  </button>
+                </div>
+              </div>
+
+              <!-- Notification actions -->
+              <div class="px-2 pb-2 flex items-center gap-1" style="border-top: 1px solid var(--line-soft);">
+                <button class="flex-1 h-11 rounded-2xl text-[13px] font-bold flex items-center justify-center gap-1.5 mt-2" style="background: var(--accent); color: var(--brand-deep);">
+                  <i data-lucide="check" class="w-4 h-4" style="stroke-width: 2.5"></i>
+                  Got it
+                </button>
+                <button class="flex-1 h-11 rounded-2xl text-[13px] font-semibold flex items-center justify-center gap-1.5 mt-2" style="color: var(--error)">
+                  <i data-lucide="x" class="w-4 h-4"></i>
+                  Not mine
+                </button>
+                <button class="flex-1 h-11 rounded-2xl text-[13px] font-semibold flex items-center justify-center gap-1.5 mt-2" style="color: var(--brand-deep)">
+                  <i data-lucide="layers" class="w-4 h-4"></i>
+                  Stack
+                </button>
+              </div>
+
+            </div>
+
+            <!-- A secondary low-confidence notification for context -->
+            <div class="mt-2 rounded-2xl px-4 py-3 flex items-center gap-3" style="background: rgba(255,255,255,0.10); backdrop-filter: blur(8px);">
+              <div class="w-6 h-6 rounded-md flex items-center justify-center" style="background: rgba(255,255,255,0.15);">
+                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: white">
+                  <path d="M4 13 C 4 8, 8 5, 12 5 C 16 5, 20 8, 20 13"/>
+                  <path d="M4 13 L 20 13"/>
+                </svg>
+              </div>
+              <div class="flex-1 text-[12px] text-white">
+                <div class="font-semibold">Taco  ·  2h ago</div>
+                <div class="opacity-75">3 transactions still waiting. Open stack →</div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Footer hint at the bottom of lock screen -->
+          <div class="mt-auto pb-12 text-center text-[11px] text-white opacity-50">
+            Swipe down on Got it to confirm without unlocking
+          </div>
+
+        </div>
+      </div>
+      <div class="mt-5 text-center">
+        <div class="font-bold text-[15px]" style="color: var(--brand-deep)">3. SMS-triggered notification</div>
+        <div class="text-[13px] mt-0.5" style="color: var(--ink-muted)">Confirm without ever opening the app</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============================================================== -->
+  <!-- DESIGN SYSTEM TOKENS — for reference + critique                  -->
+  <!-- ============================================================== -->
+  <section class="mt-16 pt-10" style="border-top: 1px solid var(--line-soft);">
+
+    <h2 class="text-2xl font-extrabold mb-1" style="color: var(--brand-deep)">Design tokens — at a glance</h2>
+    <p class="text-[14px] mb-8" style="color: var(--ink-muted)">Inspectable summary of what's used above. Change anything here and we rerun the mocks.</p>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+      <!-- Palette -->
+      <div>
+        <div class="panel-label mb-3">Palette</div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="rounded-xl overflow-hidden shadow-card" style="border: 1px solid var(--line-soft);">
+            <div class="h-14" style="background: var(--bg-app)"></div>
+            <div class="px-3 py-2 text-[12px]"><div class="font-bold" style="color: var(--brand-deep)">Cream canvas</div><div class="num" style="color: var(--ink-muted)">#F4EFE2</div></div>
+          </div>
+          <div class="rounded-xl overflow-hidden shadow-card" style="border: 1px solid var(--line-soft);">
+            <div class="h-14" style="background: var(--brand-deep)"></div>
+            <div class="px-3 py-2 text-[12px]"><div class="font-bold" style="color: var(--brand-deep)">Brand deep</div><div class="num" style="color: var(--ink-muted)">#1E3A2E</div></div>
+          </div>
+          <div class="rounded-xl overflow-hidden shadow-card" style="border: 1px solid var(--line-soft);">
+            <div class="h-14" style="background: var(--accent)"></div>
+            <div class="px-3 py-2 text-[12px]"><div class="font-bold" style="color: var(--brand-deep)">Lime accent</div><div class="num" style="color: var(--ink-muted)">#C7E152</div></div>
+          </div>
+          <div class="rounded-xl overflow-hidden shadow-card" style="border: 1px solid var(--line-soft);">
+            <div class="h-14" style="background: var(--highlight)"></div>
+            <div class="px-3 py-2 text-[12px]"><div class="font-bold" style="color: var(--brand-deep)">Butter highlight</div><div class="num" style="color: var(--ink-muted)">#F5D547</div></div>
+          </div>
+          <div class="rounded-xl overflow-hidden shadow-card" style="border: 1px solid var(--line-soft);">
+            <div class="h-14" style="background: var(--personal)"></div>
+            <div class="px-3 py-2 text-[12px]"><div class="font-bold" style="color: var(--brand-deep)">Personal</div><div class="num" style="color: var(--ink-muted)">#9BB1E2</div></div>
+          </div>
+          <div class="rounded-xl overflow-hidden shadow-card" style="border: 1px solid var(--line-soft);">
+            <div class="h-14" style="background: var(--business)"></div>
+            <div class="px-3 py-2 text-[12px]"><div class="font-bold" style="color: var(--brand-deep)">Business</div><div class="num" style="color: var(--ink-muted)">#3D6B5A</div></div>
+          </div>
+        </div>
+
+        <div class="mt-4 panel-label mb-3">Stack pastels  ·  6 (no orange-peach)</div>
+        <div class="grid grid-cols-6 gap-2">
+          <div class="aspect-square rounded-lg card-butter" title="Butter"></div>
+          <div class="aspect-square rounded-lg card-mint" title="Mint"></div>
+          <div class="aspect-square rounded-lg card-blush" title="Blush"></div>
+          <div class="aspect-square rounded-lg card-sage" title="Sage"></div>
+          <div class="aspect-square rounded-lg card-lavender" title="Lavender"></div>
+          <div class="aspect-square rounded-lg card-sky" title="Sky"></div>
+        </div>
+
+        <div class="mt-4 panel-label mb-3">Status (no orange — warning leans gold)</div>
+        <div class="flex gap-2">
+          <div class="rounded-lg px-3 py-2 text-[11px] font-bold" style="background: var(--success); color: white;">Success</div>
+          <div class="rounded-lg px-3 py-2 text-[11px] font-bold" style="background: var(--warning); color: var(--brand-deep);">Warning</div>
+          <div class="rounded-lg px-3 py-2 text-[11px] font-bold" style="background: var(--error); color: white;">Error</div>
+        </div>
+      </div>
+
+      <!-- Typography -->
+      <div>
+        <div class="panel-label mb-3">Typography  ·  Plus Jakarta Sans</div>
+        <div class="space-y-3 rounded-2xl p-5 shadow-card" style="background: var(--surface-low); border: 1px solid var(--line-soft);">
+          <div>
+            <div class="text-[56px] font-extrabold leading-none num" style="color: var(--brand-deep)">₹4,510</div>
+            <div class="text-[11px] mt-1" style="color: var(--ink-muted)">Display  ·  56 / 0.95 / -2% tracking  ·  tabular nums</div>
+          </div>
+          <div>
+            <div class="text-[32px] font-bold" style="color: var(--brand-deep)">Today's spend</div>
+            <div class="text-[11px] mt-0.5" style="color: var(--ink-muted)">Title  ·  32 / 1.1</div>
+          </div>
+          <div>
+            <div class="text-[22px] font-bold" style="color: var(--brand-deep)">HP Petrol Pump</div>
+            <div class="text-[11px] mt-0.5" style="color: var(--ink-muted)">Headline  ·  22 / 1.2</div>
+          </div>
+          <div>
+            <div class="text-[15px] font-medium" style="color: var(--brand-deep)">Confirm without ever opening the app.</div>
+            <div class="text-[11px] mt-0.5" style="color: var(--ink-muted)">Body  ·  15 / 1.5</div>
+          </div>
+          <div>
+            <div class="text-[13px]" style="color: var(--ink-muted)">UPI · ICICI ••4521 · 9:28 AM</div>
+            <div class="text-[11px] mt-0.5" style="color: var(--ink-muted)">Caption  ·  13 / 1.4</div>
+          </div>
+          <div>
+            <div class="micro" style="color: var(--brand-deep)">PENDING  ·  TRUSTED  ·  BUCKET</div>
+            <div class="text-[11px] mt-0.5" style="color: var(--ink-muted)">Micro  ·  10–11 / +8% tracking / 600</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spacing + radii + shadow -->
+      <div>
+        <div class="panel-label mb-3">Spacing  ·  4 pt grid</div>
+        <div class="flex items-end gap-1.5 mb-6">
+          <div class="rounded-sm" style="width: 4px; height: 16px; background: var(--brand-deep);"></div>
+          <div class="rounded-sm" style="width: 8px; height: 24px; background: var(--brand-deep);"></div>
+          <div class="rounded-sm" style="width: 12px; height: 32px; background: var(--brand-deep);"></div>
+          <div class="rounded-sm" style="width: 16px; height: 40px; background: var(--brand-deep);"></div>
+          <div class="rounded-sm" style="width: 20px; height: 48px; background: var(--brand-deep);"></div>
+          <div class="rounded-sm" style="width: 24px; height: 56px; background: var(--brand-deep);"></div>
+          <div class="rounded-sm" style="width: 32px; height: 64px; background: var(--brand-deep);"></div>
+        </div>
+        <div class="grid grid-cols-7 gap-1.5 text-[10px] font-bold mb-6" style="color: var(--ink-muted)">
+          <div class="text-center">4</div>
+          <div class="text-center">8</div>
+          <div class="text-center">12</div>
+          <div class="text-center">16</div>
+          <div class="text-center">20</div>
+          <div class="text-center">24</div>
+          <div class="text-center">32</div>
+        </div>
+
+        <div class="panel-label mb-3">Radii</div>
+        <div class="flex gap-2 mb-6">
+          <div class="rounded-[6px] w-12 h-12" style="background: var(--brand-deep-soft);" title="xs 6"></div>
+          <div class="rounded-[10px] w-12 h-12" style="background: var(--brand-deep-soft);" title="sm 10"></div>
+          <div class="rounded-[14px] w-12 h-12" style="background: var(--brand-deep-soft);" title="md 14"></div>
+          <div class="rounded-[20px] w-12 h-12" style="background: var(--brand-deep-soft);" title="lg 20"></div>
+          <div class="rounded-[28px] w-12 h-12" style="background: var(--brand-deep-soft);" title="xl 28"></div>
+          <div class="rounded-full w-12 h-12" style="background: var(--brand-deep-soft);" title="full"></div>
+        </div>
+
+        <div class="panel-label mb-3">Shadow stack</div>
+        <div class="flex gap-3">
+          <div class="rounded-xl shadow-card w-28 h-20 flex items-center justify-center text-[11px] font-bold" style="background: white; color: var(--brand-deep);">resting</div>
+          <div class="rounded-xl shadow-card-hi w-28 h-20 flex items-center justify-center text-[11px] font-bold" style="background: white; color: var(--brand-deep);">elevated</div>
+          <div class="rounded-xl shadow-cta w-28 h-20 flex items-center justify-center text-[11px] font-bold" style="background: var(--accent); color: var(--brand-deep);">CTA glow</div>
+        </div>
+
+        <div class="mt-6 panel-label mb-3">Motion</div>
+        <div class="text-[12px] space-y-1" style="color: var(--ink-muted)">
+          <div><span class="font-bold" style="color: var(--brand-deep)">150ms</span>  ease-out  ·  button press</div>
+          <div><span class="font-bold" style="color: var(--brand-deep)">280ms</span>  spring (subtle)  ·  card swipe</div>
+          <div><span class="font-bold" style="color: var(--brand-deep)">320ms</span>  ease-out  ·  stack reshuffle</div>
+          <div><span class="font-bold" style="color: var(--brand-deep)">300ms</span>  ease-out  ·  sheet rise</div>
+          <div class="italic">reduced-motion: replace with 100ms fade</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Rationale -->
+    <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div class="rounded-3xl p-6 shadow-card" style="background: var(--surface-low); border: 1px solid var(--line-soft);">
+        <div class="panel-label mb-3" style="color: var(--accent-hover)">Why this works</div>
+        <ul class="text-[13px] space-y-2.5" style="color: var(--brand-deep)">
+          <li class="flex gap-2"><span style="color: var(--accent-hover); font-weight: 800;">→</span> Cream canvas at <span class="num">#F4EFE2</span> + forest deep at <span class="num">#1E3A2E</span> reads warm and modern without leaning bank-grey or fintech-purple.</li>
+          <li class="flex gap-2"><span style="color: var(--accent-hover); font-weight: 800;">→</span> Lime CTA is the only saturated colour in the experience — it carries the act of confirming. Scarcity gives it weight.</li>
+          <li class="flex gap-2"><span style="color: var(--accent-hover); font-weight: 800;">→</span> Personal and Business get colour identities (slate blue vs mature green). Bucket is never communicated by colour alone — label + position + icon also.</li>
+          <li class="flex gap-2"><span style="color: var(--accent-hover); font-weight: 800;">→</span> Stack pastels (butter / mint / blush / sage / lavender / sky) cycle through cards so each transaction feels like its own moment. No orange peach.</li>
+          <li class="flex gap-2"><span style="color: var(--accent-hover); font-weight: 800;">→</span> Trust Ladder surfaces as a small chip and dot in the corner of every card — confidence is legible, not buried.</li>
+          <li class="flex gap-2"><span style="color: var(--accent-hover); font-weight: 800;">→</span> Tabular numerals on every amount — no shifting digits, professional feel.</li>
+        </ul>
+      </div>
+
+      <div class="rounded-3xl p-6 shadow-card" style="background: var(--surface-low); border: 1px solid var(--line-soft);">
+        <div class="panel-label mb-3" style="color: var(--error)">Caveats — what this prototype is NOT</div>
+        <ul class="text-[13px] space-y-2.5" style="color: var(--brand-deep)">
+          <li class="flex gap-2"><span style="color: var(--error); font-weight: 800;">!</span> Not a Figma-grade final design. A real designer should refine icon weight, illustration system, empty-state art, and micro-typography.</li>
+          <li class="flex gap-2"><span style="color: var(--error); font-weight: 800;">!</span> Animations are not visible in this static HTML. The Pending Stack’s magic comes from the swipe + spring + reshuffle motion — needs to be prototyped in Framer or built in Reanimated.</li>
+          <li class="flex gap-2"><span style="color: var(--error); font-weight: 800;">!</span> Only 3 screens of ~30+ in the v1 spec. Onboarding, Month view, Budgets, Reimbursable, Settings — all still need design.</li>
+          <li class="flex gap-2"><span style="color: var(--error); font-weight: 800;">!</span> The Taco wordmark/logo is not designed. Section 17 open question.</li>
+          <li class="flex gap-2"><span style="color: var(--error); font-weight: 800;">!</span> Dark mode deferred (Brief §9.1). This is the cream-warm-light expression only.</li>
+          <li class="flex gap-2"><span style="color: var(--error); font-weight: 800;">!</span> Real Indian transaction SMS samples would refine the merchant-name typography and length handling.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-8 text-center text-[12px]" style="color: var(--ink-faint)">
+      Prototype v0.1  ·  23 May 2026  ·  Plus Jakarta Sans  ·  Lucide icons  ·  Tailwind via CDN
+    </div>
+
+  </section>
+
+</div>
+
+<script>
+  // Render Lucide icons after DOM ready
+  document.addEventListener('DOMContentLoaded', () => { lucide.createIcons(); });
+</script>
+
+</body>
+</html>

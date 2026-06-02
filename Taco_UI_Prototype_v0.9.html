@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Taco — v0.9  ·  Anthropic brand applied</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  :root {
+    /* === Anthropic core === */
+    --dark:        #141413;
+    --light:       #faf9f5;
+    --mid-gray:    #b0aea5;
+    --light-gray:  #e8e6dc;
+
+    /* === Anthropic accents === */
+    --orange:      #d97757;  /* primary */
+    --blue:        #6a9bcc;  /* secondary */
+    --green:       #788c5d;  /* tertiary */
+
+    /* Derived */
+    --dark-soft:   #2a2826;
+    --dark-mid:    #5a5852;
+    --dark-faint:  #8a877f;
+    --hairline:    #ebe9df;
+    --hairline-soft: #f2f0e8;
+
+    --orange-light: #f0d5c4;
+    --orange-pale:  #faeee5;
+    --orange-deep:  #b35e3e;
+    --blue-light:   #c8d8ea;
+    --blue-pale:    #eaf1f8;
+    --green-light:  #c1cdac;
+    --green-pale:   #ecefe1;
+    --green-deep:   #5a6b45;
+  }
+
+  body {
+    font-family: 'Lora', Georgia, serif;
+    color: var(--dark);
+    background: var(--light);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+  }
+  /* Poppins for UI / heads / numbers */
+  .ui      { font-family: 'Poppins', Arial, sans-serif; }
+  .display { font-family: 'Poppins', Arial, sans-serif; letter-spacing: -0.025em; }
+  .serif   { font-family: 'Lora', Georgia, serif; }
+  .tab     { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1; }
+  .micro   { font-family: 'Poppins', Arial, sans-serif;
+             font-size: 10px; letter-spacing: 0.12em;
+             text-transform: uppercase; font-weight: 500; }
+
+  /* Anthropic-style soft shadow */
+  .shadow-anth    { box-shadow: 0 1px 2px 0 rgba(20,20,19,0.04), 0 6px 16px -6px rgba(20,20,19,0.08); }
+  .shadow-anth-lg { box-shadow: 0 2px 4px 0 rgba(20,20,19,0.04), 0 16px 36px -10px rgba(20,20,19,0.10); }
+  .phase-ring { transform: rotate(-90deg); }
+
+  /* === Cards === */
+  .card-anth {
+    background: #FFFFFF;
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,1),
+      0 1px 2px rgba(20,20,19,0.04),
+      0 4px 10px rgba(20,20,19,0.05),
+      0 16px 28px rgba(20,20,19,0.06);
+    position: relative;
+  }
+
+  /* Card with subtle interior orange tint (Fuel) */
+  .card-tint-orange {
+    background:
+      linear-gradient(135deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 32%),
+      linear-gradient(180deg, #faeee5 0%, #fdf6f0 40%, #FFFFFF 100%);
+    border: 1px solid var(--orange-light);
+    border-top-color: #f5e1d1;
+    border-radius: 16px;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,1),
+      0 1px 2px rgba(20,20,19,0.04),
+      0 4px 10px rgba(20,20,19,0.05),
+      0 16px 28px rgba(20,20,19,0.06);
+    position: relative; overflow: hidden;
+  }
+  .card-tint-orange::after {
+    content: ''; position: absolute; top: -20%; left: -10%;
+    width: 50%; height: 200%;
+    background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,0.30) 50%, transparent 65%);
+    transform: rotate(15deg); pointer-events: none;
+  }
+
+  .card-tint-green {
+    background:
+      linear-gradient(135deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 32%),
+      linear-gradient(180deg, var(--green-pale) 0%, #f4f6ed 40%, #FFFFFF 100%);
+    border: 1px solid var(--green-light); border-top-color: #d2dbb8;
+    border-radius: 16px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,1),
+      0 1px 2px rgba(20,20,19,0.04),
+      0 4px 10px rgba(20,20,19,0.05),
+      0 16px 28px rgba(20,20,19,0.06);
+    position: relative; overflow: hidden;
+  }
+  .card-tint-blue {
+    background:
+      linear-gradient(135deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 32%),
+      linear-gradient(180deg, var(--blue-pale) 0%, #f3f7fb 40%, #FFFFFF 100%);
+    border: 1px solid var(--blue-light); border-top-color: #d6e2ee;
+    border-radius: 16px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,1),
+      0 1px 2px rgba(20,20,19,0.04),
+      0 4px 10px rgba(20,20,19,0.05),
+      0 16px 28px rgba(20,20,19,0.06);
+    position: relative; overflow: hidden;
+  }
+
+  .card-peek {
+    background: linear-gradient(180deg, #f7f5ec 0%, #f2f0e7 100%);
+    border: 1px solid var(--hairline); border-bottom: none;
+    border-radius: 16px 16px 0 0;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,1), 0 -2px 8px rgba(20,20,19,0.03);
+  }
+
+  /* === TACTILE TOGGLE === */
+  .tactile-toggle {
+    display: inline-flex; width: 100%; padding: 4px;
+    background: linear-gradient(180deg, var(--light-gray) 0%, #efece2 100%);
+    border-radius: 12px;
+    box-shadow: inset 0 2px 4px rgba(20,20,19,0.08),
+      inset 0 1px 1px rgba(20,20,19,0.04),
+      inset 0 -1px 0 rgba(255,255,255,0.7),
+      0 1px 0 rgba(255,255,255,1);
+  }
+  .tactile-toggle button {
+    flex: 1; height: 40px; padding: 0 10px;
+    border-radius: 9px;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 12.5px; font-weight: 500;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: all 200ms ease;
+    color: var(--dark-mid); background: transparent;
+  }
+  .tactile-toggle button.active {
+    background: linear-gradient(180deg, #FFFFFF 0%, #fdfbf5 100%);
+    color: var(--dark);
+    box-shadow: 0 1px 2px rgba(20,20,19,0.10),
+      0 3px 6px rgba(20,20,19,0.07),
+      inset 0 1px 0 rgba(255,255,255,1),
+      inset 0 -1px 0 rgba(20,20,19,0.04);
+  }
+
+  /* === HALOS === */
+  .halo-sm { width: 22px; height: 22px; border-radius: 99px;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .halo-md { width: 34px; height: 34px; border-radius: 99px;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .halo-lg { width: 42px; height: 42px; border-radius: 99px;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+  .halo-orange {
+    background: linear-gradient(180deg, #e69b7e 0%, var(--orange) 100%);
+    color: var(--light);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.30), 0 1px 2px rgba(217,119,87,0.40);
+  }
+  .halo-blue {
+    background: linear-gradient(180deg, #88b2d8 0%, var(--blue) 100%);
+    color: var(--light);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.30), 0 1px 2px rgba(106,155,204,0.40);
+  }
+  .halo-green {
+    background: linear-gradient(180deg, #94a574 0%, var(--green) 100%);
+    color: var(--light);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.30), 0 1px 2px rgba(120,140,93,0.40);
+  }
+  .halo-billback {
+    background: linear-gradient(180deg, #c1b59f 0%, #a09478 100%);
+    color: var(--light);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.30), 0 1px 2px rgba(160,148,120,0.40);
+  }
+  .halo-muted { background: rgba(20,20,19,0.05); color: var(--mid-gray); }
+
+  /* === Glass shine (learning callout — green) === */
+  .glass-shine {
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 35%),
+      linear-gradient(180deg, var(--green-pale) 0%, #d8e0c2 100%);
+    border: 1px solid var(--green); border-top-color: var(--green-light);
+    border-radius: 14px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      inset 0 -1px 0 rgba(90, 107, 69, 0.15),
+      0 4px 14px rgba(120, 140, 93, 0.18),
+      0 10px 28px rgba(120, 140, 93, 0.10),
+      0 1px 3px rgba(20, 20, 19, 0.05);
+    position: relative; overflow: hidden;
+  }
+  .glass-shine::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 50%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.45) 0%, transparent 100%);
+    border-radius: 14px 14px 0 0; pointer-events: none;
+  }
+  .glass-shine::after {
+    content: ''; position: absolute; top: -20%; left: -10%;
+    width: 50%; height: 200%;
+    background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,0.35) 50%, transparent 65%);
+    transform: rotate(15deg); pointer-events: none;
+  }
+
+  /* === Phone === */
+  .phone { width: 390px; height: 844px; border-radius: 50px;
+    background: var(--dark); padding: 11px;
+    box-shadow: 0 4px 10px rgba(20,20,19,0.10), 0 20px 50px rgba(20,20,19,0.15);
+    position: relative; }
+  .phone .screen { width: 100%; height: 100%; border-radius: 40px;
+    overflow: hidden; position: relative; background: var(--light); }
+  .phone .notch { position: absolute; top: 16px; left: 50%;
+    transform: translateX(-50%); width: 112px; height: 28px;
+    background: var(--dark); border-radius: 0 0 16px 16px; z-index: 50; }
+  .phone .home-indicator { position: absolute; bottom: 9px; left: 50%;
+    transform: translateX(-50%); width: 130px; height: 4px;
+    border-radius: 99px; background: rgba(20,20,19,0.30); z-index: 50; }
+  .status-bar { height: 50px; padding: 16px 24px 0;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px; font-weight: 500; color: var(--dark);
+    position: relative; z-index: 10; }
+  .status-bar.dark { color: var(--light-gray); }
+
+  /* === Buttons === */
+  .btn-pill {
+    height: 40px; padding: 0 18px;
+    border-radius: 99px;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 13px; font-weight: 500;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    transition: all 200ms ease;
+  }
+  .btn-icon-circle {
+    width: 40px; height: 40px; border-radius: 99px;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: all 200ms ease;
+  }
+  /* Primary — Anthropic-style filled orange */
+  .btn-primary {
+    background: linear-gradient(180deg, #e69b7e 0%, var(--orange) 60%, var(--orange-deep) 100%);
+    color: var(--light);
+    border: 1px solid var(--orange-deep);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.30),
+      inset 0 -1px 0 rgba(140,70,40,0.20),
+      0 2px 4px rgba(217,119,87,0.30),
+      0 6px 14px rgba(217,119,87,0.20);
+  }
+  /* Alternative — outlined (Anthropic also uses this pattern) */
+  .btn-outline {
+    background: var(--light);
+    color: var(--dark);
+    border: 1px solid var(--dark);
+  }
+  .btn-quiet-circle {
+    background: var(--light);
+    color: var(--dark-mid);
+    border: 1px solid var(--hairline);
+    box-shadow: 0 1px 2px rgba(20,20,19,0.04);
+  }
+
+  /* === Demo box === */
+  .demo-box { background: var(--dark); color: var(--light-gray);
+    border-radius: 14px; padding: 16px 18px; }
+  .demo-box h4 { color: var(--orange); font-family: 'Poppins', sans-serif;
+    font-size: 10px; font-weight: 600;
+    letter-spacing: .14em; text-transform: uppercase; margin-bottom: 8px; }
+  .demo-box ul { font-family: 'Lora', Georgia, serif; font-size: 13px; line-height: 1.55; }
+  .demo-box li { color: var(--light-gray); }
+  .demo-box b { color: #fff; font-weight: 600; }
+
+  /* Small heading style */
+  h1.serif-display, h2.serif-display { font-family: 'Lora', Georgia, serif; }
+
+  /* Body text rendering tweaks */
+  .body-serif { font-family: 'Lora', Georgia, serif; }
+</style>
+</head>
+<body class="min-h-screen">
+
+<div class="max-w-[1450px] mx-auto px-6 py-10" style="background: var(--light);">
+
+  <!-- Header — editorial -->
+  <header class="border-b pb-6 mb-10" style="border-color: var(--hairline);">
+    <div class="flex items-center gap-3 mb-3">
+      <div class="w-9 h-9 rounded-md flex items-center justify-center" style="background: var(--orange);">
+        <i data-lucide="receipt" class="w-4 h-4" style="color: var(--light)"></i>
+      </div>
+      <div class="micro" style="color: var(--orange); font-weight: 600;">Taco · v0.9</div>
+    </div>
+    <h1 class="serif-display text-4xl mb-2" style="color: var(--dark); font-weight: 500; letter-spacing: -0.02em;">
+      How Anthropic might design Taco
+    </h1>
+    <p class="text-base max-w-3xl" style="color: var(--dark-mid); line-height: 1.6;">
+      Anthropic's brand applied to the three Taco hero screens — light cream canvas, warm dark text, the clay-orange primary accent, Poppins for UI moments, Lora serif for the editorial body. Same v0.7 grammar underneath. Different soul on top.
+    </p>
+  </header>
+
+  <!-- Color story -->
+  <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+    <div>
+      <div class="micro mb-3" style="color: var(--dark-faint);">Canvas & ink</div>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <div class="h-20 rounded-lg" style="background: var(--light); border: 1px solid var(--hairline);"></div>
+          <div class="ui text-[11px] font-semibold mt-2" style="color: var(--dark)">Light</div>
+          <div class="text-[10px] tab" style="color: var(--dark-mid); font-family: 'Poppins',sans;">#faf9f5</div>
+        </div>
+        <div>
+          <div class="h-20 rounded-lg" style="background: var(--dark);"></div>
+          <div class="ui text-[11px] font-semibold mt-2" style="color: var(--dark)">Dark</div>
+          <div class="text-[10px] tab" style="color: var(--dark-mid); font-family: 'Poppins',sans;">#141413</div>
+        </div>
+        <div>
+          <div class="h-20 rounded-lg" style="background: var(--mid-gray);"></div>
+          <div class="ui text-[11px] font-semibold mt-2" style="color: var(--dark)">Mid gray</div>
+          <div class="text-[10px] tab" style="color: var(--dark-mid); font-family: 'Poppins',sans;">#b0aea5</div>
+        </div>
+        <div>
+          <div class="h-20 rounded-lg" style="background: var(--light-gray);"></div>
+          <div class="ui text-[11px] font-semibold mt-2" style="color: var(--dark)">Light gray</div>
+          <div class="text-[10px] tab" style="color: var(--dark-mid); font-family: 'Poppins',sans;">#e8e6dc</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="micro mb-3" style="color: var(--dark-faint);">Accents</div>
+      <div class="grid grid-cols-3 gap-2">
+        <div>
+          <div class="h-20 rounded-lg" style="background: var(--orange);"></div>
+          <div class="ui text-[11px] font-semibold mt-2" style="color: var(--dark)">Orange · primary</div>
+          <div class="text-[10px] tab" style="color: var(--dark-mid); font-family: 'Poppins',sans;">#d97757</div>
+        </div>
+        <div>
+          <div class="h-20 rounded-lg" style="background: var(--blue);"></div>
+          <div class="ui text-[11px] font-semibold mt-2" style="color: var(--dark)">Blue</div>
+          <div class="text-[10px] tab" style="color: var(--dark-mid); font-family: 'Poppins',sans;">#6a9bcc</div>
+        </div>
+        <div>
+          <div class="h-20 rounded-lg" style="background: var(--green);"></div>
+          <div class="ui text-[11px] font-semibold mt-2" style="color: var(--dark)">Green</div>
+          <div class="text-[10px] tab" style="color: var(--dark-mid); font-family: 'Poppins',sans;">#788c5d</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="micro mb-3" style="color: var(--dark-faint);">Type pairing</div>
+      <div class="border rounded-lg p-4" style="border-color: var(--hairline); background: white;">
+        <div class="ui text-[20px] mb-1" style="color: var(--dark); font-weight: 600;">Poppins for UI</div>
+        <div class="text-[10px] tab mb-3" style="color: var(--dark-mid); font-family: 'Poppins',sans;">Headings · numbers · buttons · labels</div>
+        <div class="serif text-[15px] leading-snug" style="color: var(--dark-soft); font-style: italic;">Lora for the editorial body.</div>
+        <div class="text-[10px] tab mt-1" style="color: var(--dark-mid); font-family: 'Poppins',sans;">Insights · subtitles · long-form</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHONES -->
+  <section class="grid grid-cols-1 md:grid-cols-3 gap-12 justify-items-center mb-16">
+
+    <!-- ===== SCREEN 1: PENDING STACK ===== -->
+    <div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="home-indicator"></div>
+
+        <div class="screen">
+          <div class="status-bar">
+            <span class="tab">9:30</span>
+            <span class="flex items-center gap-1.5">
+              <i data-lucide="signal" class="w-3.5 h-3.5"></i>
+              <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+              <i data-lucide="battery-full" class="w-4 h-4"></i>
+            </span>
+          </div>
+
+          <div class="px-5 pt-2 pb-3 flex items-center justify-between">
+            <button class="w-9 h-9 rounded-lg flex items-center justify-center hover:bg-stone-100">
+              <i data-lucide="chevron-left" class="w-5 h-5" style="color: var(--dark)"></i>
+            </button>
+            <div class="text-center">
+              <div class="micro" style="color: var(--dark-faint);">Pending</div>
+              <div class="ui text-sm tab" style="color: var(--dark); font-weight: 500;">1 of 4</div>
+            </div>
+            <button class="w-9 h-9 rounded-lg flex items-center justify-center hover:bg-stone-100">
+              <i data-lucide="more-horizontal" class="w-5 h-5" style="color: var(--dark)"></i>
+            </button>
+          </div>
+
+          <div class="px-5 pt-1 pb-3">
+            <h1 class="serif-display text-[24px] tracking-tight" style="color: var(--dark); font-weight: 500; line-height: 1.1;">
+              Four waiting on you
+            </h1>
+            <p class="body-serif text-[13px] mt-1 italic" style="color: var(--dark-mid);">
+              Swipe to confirm, or tap to edit.
+            </p>
+          </div>
+
+          <div class="px-5 mb-4 grid grid-cols-3 gap-2">
+            <div class="bg-white rounded-xl p-2.5 shadow-anth" style="border: 1px solid var(--hairline);">
+              <div class="micro" style="color: var(--dark-faint);">Today</div>
+              <div class="ui text-sm tab mt-0.5" style="color: var(--dark); font-weight: 500;">₹4,510</div>
+            </div>
+            <div class="bg-white rounded-xl p-2.5 shadow-anth" style="border: 1px solid var(--hairline);">
+              <div class="micro" style="color: var(--blue);">Personal</div>
+              <div class="ui text-sm tab mt-0.5" style="color: var(--dark); font-weight: 500;">₹3,420</div>
+            </div>
+            <div class="bg-white rounded-xl p-2.5 shadow-anth" style="border: 1px solid var(--hairline);">
+              <div class="micro" style="color: var(--green);">Business</div>
+              <div class="ui text-sm tab mt-0.5" style="color: var(--dark); font-weight: 500;">₹1,090</div>
+            </div>
+          </div>
+
+          <!-- STACK with orange tint -->
+          <div class="relative" style="height: 460px; padding: 0 24px;">
+
+            <div class="absolute card-peek" style="left: 38px; right: 38px; top: 0; height: 24px;"></div>
+            <div class="absolute card-peek" style="left: 32px; right: 32px; top: 8px; height: 28px;"></div>
+            <div class="absolute card-peek" style="left: 26px; right: 26px; top: 16px; height: 32px;"></div>
+
+            <div class="absolute card-tint-orange"
+                 style="left: 24px; right: 24px; top: 28px; height: 420px;">
+
+              <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #f0d5c4 0%, var(--orange) 100%); border-radius: 16px 16px 0 0; z-index: 2;"></div>
+
+              <div class="relative px-5 pt-5 pb-4" style="z-index: 3;">
+
+                <div class="flex items-start gap-3 mb-4">
+                  <div class="relative flex-shrink-0">
+                    <svg width="50" height="50" class="phase-ring">
+                      <circle cx="25" cy="25" r="21" stroke="rgba(217,119,87,0.20)" stroke-width="3.5" fill="none"/>
+                      <circle cx="25" cy="25" r="21" stroke="var(--green)" stroke-width="3.5" fill="none" stroke-dasharray="132" stroke-dashoffset="33" stroke-linecap="round"/>
+                    </svg>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                      <span class="halo-md halo-orange">
+                        <i data-lucide="fuel" class="w-4 h-4"></i>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <h3 class="ui text-[15px]" style="color: var(--dark); font-weight: 600;">HP Petrol Pump</h3>
+                      <span class="text-[10px] font-medium px-2 py-0.5 rounded-full inline-flex items-center gap-1 ui" style="background: var(--green-pale); color: var(--green-deep); border: 1px solid var(--green-light);">
+                        <span class="w-1.5 h-1.5 rounded-full" style="background: var(--green);"></span>Trusted
+                      </span>
+                    </div>
+                    <div class="body-serif text-[12px] mt-0.5 italic" style="color: var(--dark-mid)">
+                      Fuel · ICICI ••4521 · 9:28 AM
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mb-4 pb-4" style="border-bottom: 1px solid rgba(217,119,87,0.20);">
+                  <div class="micro" style="color: var(--orange-deep);">You paid</div>
+                  <div class="flex items-baseline justify-between mt-0.5">
+                    <div class="display text-3xl tab" style="color: var(--dark); font-weight: 600;">₹670</div>
+                    <div class="text-right">
+                      <div class="micro" style="color: var(--orange-deep);">Fuel budget</div>
+                      <div class="ui text-xs tab" style="color: var(--dark-mid); font-weight: 500;">₹3,170<span style="color: var(--dark-faint);">/₹5,000</span></div>
+                    </div>
+                  </div>
+                  <div class="mt-2 h-1.5 rounded-full overflow-hidden" style="background: rgba(217,119,87,0.15);">
+                    <div class="h-full rounded-full" style="width: 63%; background: linear-gradient(180deg, #e69b7e 0%, var(--orange) 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);"></div>
+                  </div>
+                  <div class="body-serif text-[11px] italic mt-1.5" style="color: var(--orange-deep);">
+                    Sixty-three percent of your monthly Fuel.
+                  </div>
+                </div>
+
+                <div>
+                  <div class="micro mb-1.5" style="color: var(--orange-deep);">Bucket</div>
+                  <div class="tactile-toggle">
+                    <button class="active">
+                      <span class="halo-sm halo-blue"><i data-lucide="user" class="w-3 h-3"></i></span>
+                      Personal
+                    </button>
+                    <button>
+                      <span class="halo-sm halo-muted"><i data-lucide="briefcase" class="w-3 h-3"></i></span>
+                      Business
+                    </button>
+                  </div>
+                </div>
+
+                <div class="body-serif mt-4 text-[11px] text-center italic" style="color: var(--orange-deep); opacity: 0.7;">
+                  Tap card to edit
+                </div>
+              </div>
+            </div>
+
+            <div class="absolute" style="bottom: 4px; left: 50%; transform: translateX(-50%); display: flex; gap: 5px; z-index: 5;">
+              <span class="w-5 h-1.5 rounded-full" style="background: var(--dark);"></span>
+              <span class="w-1.5 h-1.5 rounded-full" style="background: rgba(20,20,19,0.20);"></span>
+              <span class="w-1.5 h-1.5 rounded-full" style="background: rgba(20,20,19,0.20);"></span>
+              <span class="w-1.5 h-1.5 rounded-full" style="background: rgba(20,20,19,0.20);"></span>
+            </div>
+          </div>
+
+          <div class="absolute bottom-0 left-0 right-0 pb-7 pt-5">
+            <div class="flex items-center justify-center gap-3">
+              <button class="btn-icon-circle btn-quiet-circle">
+                <i data-lucide="x" class="w-4 h-4" style="color: var(--orange-deep)"></i>
+              </button>
+              <button class="btn-pill btn-primary">
+                <i data-lucide="check" class="w-4 h-4" style="stroke-width: 2.5"></i>
+                Got it
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="mt-5 text-center">
+        <div class="ui text-sm" style="color: var(--dark); font-weight: 600;">1. Pending stack</div>
+        <div class="body-serif italic text-xs mt-0.5" style="color: var(--dark-mid);">Editorial · warm · restrained</div>
+      </div>
+    </div>
+
+    <!-- ===== SCREEN 2: CARD DETAIL ===== -->
+    <div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="home-indicator"></div>
+
+        <div class="screen">
+          <div class="status-bar">
+            <span class="tab">9:30</span>
+            <span class="flex items-center gap-1.5">
+              <i data-lucide="signal" class="w-3.5 h-3.5"></i>
+              <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+              <i data-lucide="battery-full" class="w-4 h-4"></i>
+            </span>
+          </div>
+
+          <div class="px-5 pt-2 pb-3 flex items-center justify-between">
+            <button class="w-9 h-9 rounded-lg flex items-center justify-center hover:bg-stone-100">
+              <i data-lucide="x" class="w-5 h-5" style="color: var(--dark)"></i>
+            </button>
+            <div class="ui text-sm" style="color: var(--dark); font-weight: 600;">Edit transaction</div>
+            <button class="w-9 h-9 rounded-lg flex items-center justify-center hover:bg-stone-100">
+              <i data-lucide="trash-2" class="w-4 h-4" style="color: var(--orange-deep)"></i>
+            </button>
+          </div>
+
+          <div class="px-6 pb-4">
+            <div class="card-tint-orange p-5">
+              <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #f0d5c4 0%, var(--orange) 100%); border-radius: 16px 16px 0 0; z-index: 2;"></div>
+              <div class="relative" style="z-index: 3;">
+                <div class="flex items-start gap-3 mb-4">
+                  <div class="relative flex-shrink-0">
+                    <svg width="56" height="56" class="phase-ring">
+                      <circle cx="28" cy="28" r="24" stroke="rgba(217,119,87,0.20)" stroke-width="4" fill="none"/>
+                      <circle cx="28" cy="28" r="24" stroke="var(--green)" stroke-width="4" fill="none" stroke-dasharray="150.8" stroke-dashoffset="37.7" stroke-linecap="round"/>
+                    </svg>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                      <span class="halo-lg halo-orange">
+                        <i data-lucide="fuel" class="w-5 h-5"></i>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <h2 class="ui text-[17px]" style="color: var(--dark); font-weight: 600;">HP Petrol Pump</h2>
+                      <span class="text-[10px] font-medium px-2 py-0.5 rounded-full inline-flex items-center gap-1 ui" style="background: var(--green-pale); color: var(--green-deep); border: 1px solid var(--green-light);">
+                        <span class="w-1.5 h-1.5 rounded-full" style="background: var(--green);"></span>Trusted
+                      </span>
+                    </div>
+                    <div class="body-serif text-[12px] mt-0.5 italic" style="color: var(--dark-mid)">
+                      Andheri W · 9:28 AM today
+                    </div>
+                  </div>
+                </div>
+                <div class="micro" style="color: var(--orange-deep);">Amount</div>
+                <div class="flex items-baseline gap-2">
+                  <div class="display text-3xl tab" style="color: var(--dark); font-weight: 600;">₹670</div>
+                  <i data-lucide="pencil" class="w-3.5 h-3.5" style="color: var(--orange-deep); opacity: 0.5;"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 mb-4">
+            <div class="micro mb-2" style="color: var(--dark-faint);">Bucket</div>
+            <div class="tactile-toggle">
+              <button class="active">
+                <span class="halo-sm halo-blue"><i data-lucide="user" class="w-3 h-3"></i></span>
+                Personal
+              </button>
+              <button>
+                <span class="halo-sm halo-muted"><i data-lucide="briefcase" class="w-3 h-3"></i></span>
+                Business
+              </button>
+              <button>
+                <span class="halo-sm halo-muted"><i data-lucide="repeat" class="w-3 h-3"></i></span>
+                Bill back
+              </button>
+            </div>
+          </div>
+
+          <div class="px-6 mb-4">
+            <div class="micro mb-2" style="color: var(--dark-faint);">Category</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button class="ui text-[11px] font-medium px-2.5 py-1 rounded-full inline-flex items-center gap-1.5 shadow-anth" style="background: var(--dark); color: var(--light);">
+                <i data-lucide="fuel" class="w-3 h-3"></i>
+                Fuel
+              </button>
+              <button class="ui text-[11px] font-medium px-2.5 py-1 rounded-full inline-flex items-center gap-1.5" style="background: white; border: 1px solid var(--hairline); color: var(--dark-mid);">
+                <i data-lucide="car" class="w-3 h-3"></i>
+                Transport
+              </button>
+              <button class="ui text-[11px] font-medium px-2.5 py-1 rounded-full inline-flex items-center gap-1.5" style="background: white; border: 1px solid var(--hairline); color: var(--dark-mid);">
+                <i data-lucide="utensils" class="w-3 h-3"></i>
+                Food
+              </button>
+              <button class="ui text-[11px] font-medium px-2.5 py-1 rounded-full inline-flex items-center gap-1.5" style="background: white; border: 1px solid var(--hairline); color: var(--dark-faint);">
+                <i data-lucide="plus" class="w-3 h-3"></i>
+                More
+              </button>
+            </div>
+          </div>
+
+          <!-- Green-tinted glass shine -->
+          <div class="px-6 mb-4">
+            <div class="glass-shine overflow-hidden">
+              <div class="relative px-4 py-3 z-10">
+                <div class="flex items-center gap-2 mb-2">
+                  <div class="w-7 h-7 rounded-full flex items-center justify-center" style="background: linear-gradient(180deg, #94a574 0%, var(--green) 100%); box-shadow: 0 1px 2px rgba(120,140,93,0.45), inset 0 1px 0 rgba(255,255,255,0.4);">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5" style="color: var(--light)"></i>
+                  </div>
+                  <span class="ui text-[13px]" style="color: var(--green-deep); font-weight: 600;">Taco has learned HP Petrol</span>
+                  <span class="ml-auto text-[10px] font-medium px-2 py-0.5 rounded-full ui" style="background: linear-gradient(180deg, #94a574 0%, var(--green) 100%); color: var(--light); box-shadow: 0 1px 2px rgba(120,140,93,0.3);">14 silent</span>
+                </div>
+                <div class="flex items-center gap-1.5 mb-1.5">
+                  <span class="micro w-14" style="color: var(--green-deep);">Tier</span>
+                  <div class="flex-1 flex gap-1">
+                    <div style="height: 5px; flex: 1; background: linear-gradient(180deg, #94a574 0%, var(--green) 100%); border-radius: 99px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);"></div>
+                    <div style="height: 5px; flex: 1; background: linear-gradient(180deg, #94a574 0%, var(--green) 100%); border-radius: 99px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);"></div>
+                    <div style="height: 5px; flex: 1; background: linear-gradient(180deg, var(--green) 0%, var(--green-deep) 100%); border-radius: 99px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 0 8px rgba(120,140,93,0.5);"></div>
+                    <div style="height: 5px; flex: 1; background: rgba(90,107,69,0.18); border-radius: 99px;"></div>
+                  </div>
+                </div>
+                <div class="flex justify-between micro ml-[64px]" style="color: rgba(90,107,69,0.55);">
+                  <span>App</span>
+                  <span>Jrn</span>
+                  <span style="color: var(--green-deep);">Trusted</span>
+                  <span>Mstr</span>
+                </div>
+                <div class="body-serif text-[12px] mt-2.5 leading-relaxed italic" style="color: rgba(20,20,19,0.78);">
+                  Next ₹500–800 will log silently.
+                  <button class="ui not-italic font-medium hover:underline" style="color: var(--green-deep)">Reset trust →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="absolute bottom-0 left-0 right-0 pb-7 pt-4">
+            <div class="flex items-center justify-center">
+              <button class="btn-pill btn-primary" style="min-width: 180px;">
+                <i data-lucide="check" class="w-4 h-4" style="stroke-width: 2.5"></i>
+                Save changes
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="mt-5 text-center">
+        <div class="ui text-sm" style="color: var(--dark); font-weight: 600;">2. Card detail</div>
+        <div class="body-serif italic text-xs mt-0.5" style="color: var(--dark-mid);">Learning callout in tertiary green</div>
+      </div>
+    </div>
+
+    <!-- ===== SCREEN 3: NOTIFICATION ===== -->
+    <div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="home-indicator"></div>
+
+        <div class="screen" style="background: linear-gradient(180deg, var(--dark) 0%, #2a2826 50%, #3a3835 100%);">
+
+          <div class="status-bar dark">
+            <span class="tab">9:28</span>
+            <span class="flex items-center gap-1.5">
+              <i data-lucide="signal" class="w-3.5 h-3.5"></i>
+              <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+              <i data-lucide="battery-full" class="w-4 h-4"></i>
+            </span>
+          </div>
+
+          <div class="px-6 pt-6 pb-2" style="color: var(--light);">
+            <div class="body-serif text-[13px] opacity-70 mb-1 italic">Saturday, 23 May</div>
+            <div class="display text-[80px] leading-none tracking-tight tab" style="font-weight: 500;">9:28</div>
+          </div>
+
+          <div class="px-4 mt-10">
+            <div class="card-tint-orange overflow-hidden" style="border-radius: 18px;">
+              <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #f0d5c4 0%, var(--orange) 100%); border-radius: 18px 18px 0 0; z-index: 2;"></div>
+
+              <div class="relative px-4 pt-3 pb-2 flex items-center gap-2" style="z-index: 3; border-bottom: 1px solid rgba(217,119,87,0.18);">
+                <div class="w-6 h-6 rounded-md flex items-center justify-center" style="background: var(--orange);">
+                  <i data-lucide="receipt" class="w-3.5 h-3.5" style="color: var(--light)"></i>
+                </div>
+                <div class="ui flex-1 text-[11px] font-semibold" style="color: var(--dark-mid)">Taco</div>
+                <div class="body-serif text-[11px] italic tab" style="color: var(--dark-faint)">just now</div>
+              </div>
+
+              <div class="relative px-4 py-3 flex items-start gap-3" style="z-index: 3;">
+                <div class="relative flex-shrink-0">
+                  <svg width="44" height="44" class="phase-ring">
+                    <circle cx="22" cy="22" r="18" stroke="rgba(217,119,87,0.20)" stroke-width="3" fill="none"/>
+                    <circle cx="22" cy="22" r="18" stroke="var(--green)" stroke-width="3" fill="none" stroke-dasharray="113" stroke-dashoffset="28" stroke-linecap="round"/>
+                  </svg>
+                  <div class="absolute inset-0 flex items-center justify-center">
+                    <span class="halo-md halo-orange" style="width: 28px; height: 28px;">
+                      <i data-lucide="fuel" class="w-3.5 h-3.5"></i>
+                    </span>
+                  </div>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap mb-0.5">
+                    <span class="ui text-sm" style="color: var(--dark); font-weight: 600;">HP Petrol Pump</span>
+                    <span class="ui text-[10px] font-medium px-1.5 py-0.5 rounded-full" style="background: var(--green-pale); color: var(--green-deep); border: 1px solid var(--green-light);">Trusted</span>
+                  </div>
+                  <div class="body-serif text-[11px] italic" style="color: var(--dark-mid)">Fuel · ICICI ••4521</div>
+                  <div class="flex items-baseline gap-2 mt-1">
+                    <span class="display text-lg tab" style="color: var(--dark); font-weight: 600;">₹670</span>
+                    <span class="ui text-[10px] font-medium px-1.5 py-0.5 rounded inline-flex items-center gap-1" style="background: var(--blue-pale); color: #3a5b80; border: 1px solid var(--blue-light);">
+                      <i data-lucide="user" class="w-2.5 h-2.5"></i>Personal
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="relative px-3 pb-3 pt-2 flex items-center justify-center gap-2" style="z-index: 3; border-top: 1px solid rgba(217,119,87,0.18);">
+                <button class="btn-icon-circle btn-quiet-circle" style="width: 32px; height: 32px;">
+                  <i data-lucide="x" class="w-3.5 h-3.5" style="color: var(--orange-deep)"></i>
+                </button>
+                <button class="btn-pill btn-primary" style="height: 32px; padding: 0 14px; font-size: 12px;">
+                  <i data-lucide="check" class="w-3 h-3" style="stroke-width: 2.5"></i>
+                  Got it
+                </button>
+                <button class="btn-icon-circle btn-quiet-circle" style="width: 32px; height: 32px;">
+                  <i data-lucide="layers" class="w-3.5 h-3.5" style="color: var(--dark-mid)"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-2 rounded-xl px-3 py-2.5 flex items-center gap-2.5" style="background: rgba(232,230,220,0.12); backdrop-filter: blur(12px); border: 1px solid rgba(232,230,220,0.20);">
+              <div class="w-5 h-5 rounded-md flex items-center justify-center" style="background: var(--orange);">
+                <i data-lucide="receipt" class="w-3 h-3" style="color: var(--light)"></i>
+              </div>
+              <div class="flex-1 text-[11px]" style="color: var(--light);">
+                <div class="ui font-semibold">Taco · 2h ago</div>
+                <div class="body-serif italic opacity-70">3 transactions still waiting</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="absolute" style="bottom: 32px; left: 0; right: 0; text-align: center;">
+            <div class="body-serif italic text-[12px]" style="color: rgba(250,249,245,0.55);">
+              Hold Got it to confirm without unlocking
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="mt-5 text-center">
+        <div class="ui text-sm" style="color: var(--dark); font-weight: 600;">3. Lock-screen notification</div>
+        <div class="body-serif italic text-xs mt-0.5" style="color: var(--dark-mid);">Anthropic dark surface · orange app icon</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- The bet -->
+  <div class="border-t pt-10 mb-10" style="border-color: var(--hairline);">
+    <h2 class="serif-display text-2xl mb-3" style="color: var(--dark); font-weight: 500;">What's distinctive about this version</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-[14px]" style="color: var(--dark-mid); line-height: 1.6;">
+      <div>
+        <p class="body-serif italic mb-3">A money tracker designed as if it were a notebook from the New York Review.</p>
+        <ul class="space-y-2 body-serif">
+          <li>· <b class="ui not-italic" style="color: var(--dark); font-weight: 600;">Lora serif for body text</b> — subtitles, insights, the timestamp italics, the long-form learning hint. It signals "considered," not "transactional."</li>
+          <li>· <b class="ui not-italic" style="color: var(--dark); font-weight: 600;">Poppins for everything UI</b> — numbers, headings, buttons, chips. The amounts stay crisp.</li>
+          <li>· <b class="ui not-italic" style="color: var(--dark); font-weight: 600;">Orange as the only saturated accent</b>, used carefully — primary CTA, Fuel category, the app icon, the warning text.</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="space-y-2 body-serif">
+          <li>· <b class="ui not-italic" style="color: var(--dark); font-weight: 600;">Blue and green for buckets</b> — Personal in blue, Business in green. Quiet, distinguishable, very Anthropic.</li>
+          <li>· <b class="ui not-italic" style="color: var(--dark); font-weight: 600;">The learning callout is green</b> — Anthropic's tertiary accent. Ties the "earned trust" semantic to growth/nature.</li>
+          <li>· <b class="ui not-italic" style="color: var(--dark); font-weight: 600;">Filled orange button</b> instead of the v0.8 white-with-halo approach. Anthropic's CTAs are confident, not coy.</li>
+          <li>· <b class="ui not-italic" style="color: var(--dark); font-weight: 600;">Card radii slightly tighter</b> (16px vs 22px) — more book-like, less playful.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-box mb-6">
+    <h4>The honest read</h4>
+    <ul class="space-y-1">
+      <li>· The Lora serif gives Taco a <b>distinct soul</b> — premium, considered, editorial. Different from CCV and v0.8.</li>
+      <li>· The orange is Anthropic's specific clay-orange (#d97757), warmer than ICICI's, less aggressive than Swiggy's. It reads as "Anthropic" in a way the v0.5 orange didn't.</li>
+      <li>· Blue + green for Personal/Business comes naturally from Anthropic's secondary/tertiary palette — no derivation needed.</li>
+      <li>· This is the most opinionated direction we've tried. If you don't want Taco to feel Anthropic-y, this is wrong. If you do — it's the closest we'll get.</li>
+      <li>· <b>Question worth asking</b>: is a tracker app the right place for a serif body? Or would Poppins everywhere read cleaner at small sizes on mobile? Both work in Anthropic's system.</li>
+    </ul>
+  </div>
+
+  <div class="text-center text-[11px] mt-8" style="color: var(--dark-faint); font-family: 'Poppins',sans;">
+    v0.9 · 23 May 2026 · Anthropic brand · Poppins + Lora · #faf9f5 / #141413 / #d97757
+  </div>
+
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => { lucide.createIcons(); });
+</script>
+
+</body>
+</html>

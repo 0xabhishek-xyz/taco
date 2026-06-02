@@ -1,0 +1,1061 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Taco — v0.6  ·  halo icons · card glow · 12 button designs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  body {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .shadow-stripe    { box-shadow: 0 1px 2px 0 rgba(15,23,42,0.04), 0 6px 16px -6px rgba(15,23,42,0.08); }
+  .shadow-stripe-lg { box-shadow: 0 2px 4px 0 rgba(15,23,42,0.04), 0 16px 36px -10px rgba(15,23,42,0.10); }
+  .phase-ring { transform: rotate(-90deg); }
+  .tab { font-variant-numeric: tabular-nums; }
+
+  /* === 3D CARD with category-tinted ambient glow === */
+  .card-3d {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FCFCFD 100%);
+    border: 1px solid #E2E8F0;
+    border-top-color: #EFF2F6;
+    border-radius: 22px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      0 1px 2px rgba(15, 23, 42, 0.06),
+      0 4px 10px rgba(15, 23, 42, 0.06),
+      0 16px 32px rgba(15, 23, 42, 0.10),
+      0 30px 50px rgba(15, 23, 42, 0.06);
+    position: relative;
+  }
+  /* Category glow variants — extends BEYOND the card edge for that "premium" feel */
+  .card-3d.glow-amber {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      0 1px 2px rgba(15, 23, 42, 0.06),
+      0 4px 10px rgba(15, 23, 42, 0.06),
+      0 16px 28px rgba(15, 23, 42, 0.08),
+      0 30px 60px rgba(245, 158, 11, 0.20),
+      0 40px 80px rgba(245, 158, 11, 0.10);
+  }
+  /* Diagonal shine highlight inside the card — very subtle */
+  .card-3d.shine::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 70%;
+    background: linear-gradient(135deg,
+      rgba(255,255,255,0.55) 0%,
+      rgba(255,255,255,0) 35%,
+      rgba(255,255,255,0) 100%);
+    border-radius: 22px 22px 0 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .card-peek {
+    background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%);
+    border: 1px solid #E2E8F0;
+    border-bottom: none;
+    border-radius: 22px 22px 0 0;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      0 -2px 8px rgba(15, 23, 42, 0.04);
+  }
+
+  /* === TACTILE TOGGLE === */
+  .tactile-toggle {
+    display: inline-flex;
+    width: 100%;
+    padding: 4px;
+    background: linear-gradient(180deg, #E2E8F0 0%, #EDF1F5 100%);
+    border-radius: 14px;
+    box-shadow:
+      inset 0 2px 5px rgba(15, 23, 42, 0.10),
+      inset 0 1px 1px rgba(15, 23, 42, 0.06),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.6),
+      0 1px 0 rgba(255, 255, 255, 1);
+  }
+  .tactile-toggle button {
+    flex: 1; height: 42px; padding: 0 12px;
+    border-radius: 10px;
+    font-size: 13px; font-weight: 600;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    transition: all 200ms ease;
+    color: #64748B; background: transparent;
+  }
+  .tactile-toggle button.active {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+    color: #0F172A;
+    box-shadow:
+      0 1px 2px rgba(15, 23, 42, 0.10),
+      0 3px 6px rgba(15, 23, 42, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      inset 0 -1px 0 rgba(15, 23, 42, 0.04);
+  }
+
+  /* === ICON HALO SYSTEM === */
+  /* Small (for toggle) */
+  .halo-sm { width: 22px; height: 22px; border-radius: 99px;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  /* Medium (for category in card — replaces flat lucide-in-ring) */
+  .halo-md { width: 36px; height: 36px; border-radius: 99px;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  /* Large (hero detail) */
+  .halo-lg { width: 44px; height: 44px; border-radius: 99px;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+  .halo-personal {
+    background: linear-gradient(180deg, #38BDF8 0%, #0EA5E9 100%);
+    color: white;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 1px 2px rgba(14, 165, 233, 0.4);
+  }
+  .halo-business {
+    background: linear-gradient(180deg, #34D399 0%, #10B981 100%);
+    color: white;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 1px 2px rgba(16, 185, 129, 0.4);
+  }
+  .halo-billback {
+    background: linear-gradient(180deg, #A78BFA 0%, #8B5CF6 100%);
+    color: white;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 1px 2px rgba(139, 92, 246, 0.4);
+  }
+  .halo-fuel {
+    background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 100%);
+    color: white;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 2px 4px rgba(245, 158, 11, 0.4);
+  }
+  .halo-food {
+    background: linear-gradient(180deg, #34D399 0%, #059669 100%);
+    color: white;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 2px 4px rgba(5, 150, 105, 0.4);
+  }
+  .halo-transport {
+    background: linear-gradient(180deg, #60A5FA 0%, #3B82F6 100%);
+    color: white;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 2px 4px rgba(59, 130, 246, 0.4);
+  }
+  .halo-shopping {
+    background: linear-gradient(180deg, #F472B6 0%, #DB2777 100%);
+    color: white;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 2px 4px rgba(219, 39, 119, 0.4);
+  }
+  .halo-orange {
+    background: linear-gradient(180deg, #FB923C 0%, #EA580C 100%);
+    color: white;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 2px 4px rgba(234, 88, 12, 0.4);
+  }
+  .halo-rose {
+    background: linear-gradient(180deg, #FB7185 0%, #E11D48 100%);
+    color: white;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 2px 4px rgba(225, 29, 72, 0.4);
+  }
+  .halo-muted {
+    background: rgba(15,23,42,0.06);
+    color: #94A3B8;
+  }
+
+  /* === GLASS SHINE === */
+  .glass-shine {
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 35%),
+      linear-gradient(180deg, #ECFDF5 0%, #D1FAE5 100%);
+    border: 1px solid #6EE7B7;
+    border-top-color: #A7F3D0;
+    border-radius: 18px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      inset 0 -1px 0 rgba(16, 185, 129, 0.15),
+      0 4px 14px rgba(16, 185, 129, 0.18),
+      0 10px 28px rgba(16, 185, 129, 0.10),
+      0 1px 3px rgba(15, 23, 42, 0.05);
+    position: relative; overflow: hidden;
+  }
+  .glass-shine::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 50%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.45) 0%, transparent 100%);
+    border-radius: 18px 18px 0 0; pointer-events: none;
+  }
+  .glass-shine::after {
+    content: ''; position: absolute; top: -20%; left: -10%;
+    width: 50%; height: 200%;
+    background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,0.35) 50%, transparent 65%);
+    transform: rotate(15deg); pointer-events: none;
+  }
+  .glass-progress-fill {
+    background: linear-gradient(180deg, #34D399 0%, #10B981 50%, #059669 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 0 8px rgba(16,185,129,0.3);
+  }
+
+  /* === PHONE === */
+  .phone { width: 390px; height: 844px; border-radius: 50px;
+    background: #0F172A; padding: 11px;
+    box-shadow: 0 4px 10px rgba(15,23,42,0.10), 0 20px 50px rgba(15,23,42,0.15);
+    position: relative; }
+  .phone .screen { width: 100%; height: 100%; border-radius: 40px;
+    overflow: hidden; position: relative; background: #F8FAFC; }
+  .phone .notch { position: absolute; top: 16px; left: 50%;
+    transform: translateX(-50%); width: 112px; height: 28px;
+    background: #0F172A; border-radius: 0 0 16px 16px; z-index: 50; }
+  .phone .home-indicator { position: absolute; bottom: 9px; left: 50%;
+    transform: translateX(-50%); width: 130px; height: 4px;
+    border-radius: 99px; background: rgba(15,23,42,0.30); z-index: 50; }
+
+  .status-bar { height: 50px; padding: 16px 24px 0;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; font-weight: 600; color: #0F172A;
+    position: relative; z-index: 10; }
+  .status-bar.dark { color: #E2E8F0; }
+
+  /* ============================================================ */
+  /* === BUTTON GALLERY — 12 designs                            === */
+  /* ============================================================ */
+
+  /* B1 — Solid orange gradient (v0.5, bold) */
+  .btn-1 { background: linear-gradient(180deg, #FB923C 0%, #F97316 50%, #EA580C 100%);
+    color: white; font-weight: 600; border: 1px solid #C2410C;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.30),
+                inset 0 -1px 0 rgba(124, 45, 18, 0.2),
+                0 2px 4px rgba(234, 88, 12, 0.30),
+                0 6px 12px rgba(234, 88, 12, 0.20);
+    text-shadow: 0 1px 0 rgba(124, 45, 18, 0.25); }
+
+  /* B2 — White card + orange halo + orange text  ★ */
+  .btn-2 { background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFC 100%);
+    color: #C2410C; font-weight: 600;
+    border: 1px solid #E2E8F0; border-top-color: #EFF2F6;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,1),
+                0 1px 2px rgba(15,23,42,0.06),
+                0 4px 12px rgba(234, 88, 12, 0.18),
+                0 8px 20px rgba(234, 88, 12, 0.10); }
+
+  /* B3 — Soft orange tint */
+  .btn-3 { background: linear-gradient(180deg, #FFF7ED 0%, #FFEDD5 100%);
+    color: #9A3412; font-weight: 600;
+    border: 1px solid #FED7AA;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,1), 0 1px 2px rgba(234, 88, 12, 0.10); }
+
+  /* B4 — Outlined orange (ghost with ring) */
+  .btn-4 { background: white; color: #EA580C; font-weight: 600;
+    border: 1.5px solid #FB923C;
+    box-shadow: 0 1px 2px rgba(15,23,42,0.04); }
+
+  /* B5 — Slate-900 dark + orange halo */
+  .btn-5 { background: linear-gradient(180deg, #1E293B 0%, #0F172A 100%);
+    color: white; font-weight: 600;
+    border: 1px solid #020617;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.10),
+                0 1px 2px rgba(15,23,42,0.20),
+                0 6px 16px rgba(15,23,42,0.20); }
+
+  /* B6 — White + orange leading dot */
+  .btn-6 { background: white; color: #0F172A; font-weight: 600;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 4px 10px rgba(15,23,42,0.06);
+    position: relative; padding-left: 18px; }
+  .btn-6::before { content: ''; position: absolute; left: 8px;
+    top: 50%; transform: translateY(-50%);
+    width: 6px; height: 6px; border-radius: 99px;
+    background: #F97316; box-shadow: 0 0 8px rgba(249, 115, 22, 0.5); }
+
+  /* B7 — Glass-shine orange */
+  .btn-7 { background:
+      linear-gradient(135deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 40%),
+      linear-gradient(180deg, #FED7AA 0%, #FDBA74 100%);
+    color: #9A3412; font-weight: 600;
+    border: 1px solid #FB923C; border-top-color: #FDBA74;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.7),
+                0 4px 12px rgba(234, 88, 12, 0.20),
+                0 8px 20px rgba(234, 88, 12, 0.10);
+    position: relative; overflow: hidden; }
+  .btn-7::after { content: ''; position: absolute; top: -50%; left: -10%;
+    width: 50%; height: 200%;
+    background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,0.45) 50%, transparent 65%);
+    transform: rotate(15deg); pointer-events: none; }
+
+  /* B8 — Two-tone split */
+  .btn-8 { background: white; color: #0F172A; font-weight: 600;
+    border: 1px solid #E2E8F0; padding-left: 0;
+    box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 4px 10px rgba(15,23,42,0.06);
+    overflow: hidden; display: inline-flex; align-items: center; }
+  .btn-8 .b8-icon { background: linear-gradient(180deg, #FB923C 0%, #EA580C 100%);
+    color: white; padding: 0 14px; height: 100%;
+    display: inline-flex; align-items: center; border-right: 1px solid #C2410C; }
+  .btn-8 .b8-text { padding: 0 16px 0 12px; }
+
+  /* B9 — No-fill (text + icon only) with warm shadow */
+  .btn-9 { background: transparent; color: #EA580C; font-weight: 600;
+    border: 1px dashed #FDBA74; }
+
+  /* B10 — Outlined slate + orange icon */
+  .btn-10 { background: white; color: #0F172A; font-weight: 600;
+    border: 1.5px solid #0F172A;
+    box-shadow: 0 1px 2px rgba(15,23,42,0.04); }
+
+  /* B11 — Pill with colored shadow only (CCV alert style) */
+  .btn-11 { background: white; color: #C2410C; font-weight: 600;
+    border: 1px solid #FED7AA;
+    box-shadow: 0 1px 2px rgba(15,23,42,0.04),
+                0 8px 24px rgba(234, 88, 12, 0.18); }
+
+  /* B12 — White raised key cap */
+  .btn-12 { background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
+    color: #0F172A; font-weight: 600;
+    border: 1px solid #CBD5E1; border-top-color: #E2E8F0;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,1),
+                inset 0 -1px 0 rgba(15,23,42,0.08),
+                0 1px 2px rgba(15,23,42,0.10),
+                0 4px 8px rgba(15,23,42,0.10); }
+
+  .btn-base { height: 44px; padding: 0 18px; border-radius: 12px;
+    font-size: 14px; display: inline-flex; align-items: center;
+    justify-content: center; gap: 8px;
+    transition: all 200ms ease; cursor: pointer; }
+
+  .demo-box { background: rgba(15,23,42,0.95); color: #cbd5e1;
+    border-radius: 12px; padding: 14px 16px; }
+  .demo-box h4 { color: #fb923c; font-size: 10px; font-weight: 700;
+    letter-spacing: .14em; text-transform: uppercase; margin-bottom: 6px; }
+  .demo-box ul { font-size: 12px; line-height: 1.55; }
+  .demo-box li { color: #cbd5e1; }
+  .demo-box b { color: #fff; font-weight: 600; }
+</style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen">
+
+<div class="max-w-[1450px] mx-auto px-6 py-10">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur border border-slate-200 rounded-2xl shadow-stripe mb-8">
+    <div class="px-5 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white shadow-stripe">
+          <i data-lucide="receipt" class="w-4 h-4"></i>
+        </div>
+        <div>
+          <div class="text-[11px] uppercase tracking-[0.14em] font-semibold text-orange-600">Taco · UI prototype · v0.6</div>
+          <div class="text-sm font-semibold text-slate-900">Colorful halo icons · category-tinted card glow · 12 button designs</div>
+        </div>
+      </div>
+      <span class="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 ring-1 ring-amber-200">
+        <i data-lucide="flask-conical" class="w-3 h-3"></i> Refinement of v0.5
+      </span>
+    </div>
+  </header>
+
+  <!-- What changed -->
+  <div class="bg-white rounded-2xl border border-slate-200/70 shadow-stripe p-5 mb-8">
+    <h1 class="text-2xl font-semibold tracking-tight text-slate-900">What changed from v0.5</h1>
+    <div class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-slate-600">
+      <div class="flex gap-2"><span class="text-orange-600 font-bold">①</span> <span><b class="text-slate-900 font-semibold">Category icon is a colorful gradient halo now.</b> Same language as the bucket toggle halos. The flat Lucide-in-cream is gone. Halo lives inside the phase ring.</span></div>
+      <div class="flex gap-2"><span class="text-orange-600 font-bold">②</span> <span><b class="text-slate-900 font-semibold">Pending Card has a category-tinted glow.</b> Warm amber shadow extends beyond the card edges. Plus a subtle diagonal shine inside. Premium without being loud.</span></div>
+      <div class="flex gap-2"><span class="text-orange-600 font-bold">③</span> <span><b class="text-slate-900 font-semibold">12 button designs to choose from.</b> Gallery below. The bold orange is just one option; most are white-based with orange accents. Pick the one you want and I'll lock it.</span></div>
+      <div class="flex gap-2"><span class="text-orange-600 font-bold">④</span> <span><b class="text-slate-900 font-semibold">Bank logo idea noted for v1.1+.</b> ICICI, HDFC, SBI logos shown next to the account number would lift the UX a lot, but defer to post-launch.</span></div>
+    </div>
+  </div>
+
+  <!-- PHONES -->
+  <section class="grid grid-cols-1 md:grid-cols-3 gap-12 justify-items-center mb-12">
+
+    <!-- ===== SCREEN 1: PENDING STACK ===== -->
+    <div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="home-indicator"></div>
+
+        <div class="screen">
+
+          <div class="status-bar">
+            <span class="tab">9:30</span>
+            <span class="flex items-center gap-1.5">
+              <i data-lucide="signal" class="w-3.5 h-3.5"></i>
+              <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+              <i data-lucide="battery-full" class="w-4 h-4"></i>
+            </span>
+          </div>
+
+          <div class="px-5 pt-2 pb-3 flex items-center justify-between">
+            <button class="w-9 h-9 rounded-lg flex items-center justify-center hover:bg-slate-100">
+              <i data-lucide="chevron-left" class="w-5 h-5 text-slate-700"></i>
+            </button>
+            <div class="text-center">
+              <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-500">Pending</div>
+              <div class="text-sm font-semibold tab text-slate-900">1 of 4</div>
+            </div>
+            <button class="w-9 h-9 rounded-lg flex items-center justify-center hover:bg-slate-100">
+              <i data-lucide="more-horizontal" class="w-5 h-5 text-slate-700"></i>
+            </button>
+          </div>
+
+          <div class="px-5 pt-1 pb-3">
+            <h1 class="text-xl font-semibold tracking-tight text-slate-900">Four waiting on you</h1>
+            <p class="text-xs text-slate-500 mt-0.5">Swipe to confirm — or tap to edit</p>
+          </div>
+
+          <div class="px-5 mb-4 grid grid-cols-3 gap-2">
+            <div class="bg-white rounded-xl p-2.5 border border-slate-200/70 shadow-stripe">
+              <div class="text-[9px] uppercase tracking-wider font-semibold text-slate-500">Today</div>
+              <div class="text-sm font-semibold tab mt-0.5 text-slate-900">₹4,510</div>
+            </div>
+            <div class="bg-white rounded-xl p-2.5 border border-slate-200/70 shadow-stripe">
+              <div class="text-[9px] uppercase tracking-wider font-semibold text-sky-700">Personal</div>
+              <div class="text-sm font-semibold tab mt-0.5 text-slate-900">₹3,420</div>
+            </div>
+            <div class="bg-white rounded-xl p-2.5 border border-slate-200/70 shadow-stripe">
+              <div class="text-[9px] uppercase tracking-wider font-semibold text-emerald-700">Business</div>
+              <div class="text-sm font-semibold tab mt-0.5 text-slate-900">₹1,090</div>
+            </div>
+          </div>
+
+          <!-- STACK -->
+          <div class="relative" style="height: 460px; padding: 0 24px;">
+
+            <div class="absolute card-peek" style="left: 38px; right: 38px; top: 0; height: 24px;"></div>
+            <div class="absolute card-peek" style="left: 32px; right: 32px; top: 8px; height: 28px;"></div>
+            <div class="absolute card-peek" style="left: 26px; right: 26px; top: 16px; height: 32px;"></div>
+
+            <!-- TOP CARD with amber glow + shine -->
+            <div class="absolute card-3d glow-amber shine overflow-hidden"
+                 style="left: 24px; right: 24px; top: 28px; height: 400px;">
+
+              <!-- Category sliver -->
+              <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FCD34D 0%, #F59E0B 100%); border-radius: 22px 22px 0 0; z-index: 2;"></div>
+
+              <div class="relative px-5 pt-5 pb-4" style="z-index: 3;">
+
+                <!-- HEADER with halo icon inside phase ring -->
+                <div class="flex items-start gap-3 mb-4">
+                  <div class="relative flex-shrink-0">
+                    <svg width="52" height="52" class="phase-ring">
+                      <circle cx="26" cy="26" r="22" stroke="#e2e8f0" stroke-width="4" fill="none"/>
+                      <circle cx="26" cy="26" r="22" stroke="#10b981" stroke-width="4" fill="none" stroke-dasharray="138" stroke-dashoffset="34.5" stroke-linecap="round"/>
+                    </svg>
+                    <!-- COLORFUL HALO replaces flat icon -->
+                    <div class="absolute inset-0 flex items-center justify-center">
+                      <span class="halo-md halo-fuel">
+                        <i data-lucide="fuel" class="w-4 h-4"></i>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <h3 class="text-base font-semibold text-slate-900">HP Petrol Pump</h3>
+                      <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200 inline-flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Trusted
+                      </span>
+                    </div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">Fuel · ICICI ••4521 · 9:28 AM</div>
+                  </div>
+                </div>
+
+                <!-- Amount + budget -->
+                <div class="mb-4 pb-4" style="border-bottom: 1px solid #F1F5F9;">
+                  <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-500">You paid</div>
+                  <div class="flex items-baseline justify-between mt-0.5">
+                    <div class="text-3xl font-semibold tab tracking-tight text-slate-900">₹670</div>
+                    <div class="text-right">
+                      <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-500">Fuel budget</div>
+                      <div class="text-xs font-semibold tab text-slate-700">₹3,170<span class="text-slate-400">/₹5,000</span></div>
+                    </div>
+                  </div>
+                  <div class="mt-2 h-1.5 rounded-full overflow-hidden" style="background: rgba(15,23,42,0.06); box-shadow: inset 0 1px 1px rgba(15,23,42,0.06);">
+                    <div class="h-full rounded-full glass-progress-fill" style="width: 63%;"></div>
+                  </div>
+                  <div class="text-[10px] text-emerald-700 font-medium mt-1.5">63% of monthly Fuel</div>
+                </div>
+
+                <!-- TACTILE TOGGLE -->
+                <div>
+                  <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-500 mb-1.5">Bucket</div>
+                  <div class="tactile-toggle">
+                    <button class="active">
+                      <span class="halo-sm halo-personal">
+                        <i data-lucide="user" class="w-3 h-3"></i>
+                      </span>
+                      Personal
+                    </button>
+                    <button>
+                      <span class="halo-sm halo-muted">
+                        <i data-lucide="briefcase" class="w-3 h-3"></i>
+                      </span>
+                      Business
+                    </button>
+                  </div>
+                </div>
+
+                <div class="mt-4 text-[10px] text-center font-medium text-slate-400">
+                  Tap card to edit
+                </div>
+              </div>
+            </div>
+
+            <div class="absolute" style="bottom: -8px; left: 50%; transform: translateX(-50%); display: flex; gap: 5px; z-index: 5;">
+              <span class="w-5 h-1.5 rounded-full" style="background: #0F172A;"></span>
+              <span class="w-1.5 h-1.5 rounded-full" style="background: rgba(15,23,42,0.20);"></span>
+              <span class="w-1.5 h-1.5 rounded-full" style="background: rgba(15,23,42,0.20);"></span>
+              <span class="w-1.5 h-1.5 rounded-full" style="background: rgba(15,23,42,0.20);"></span>
+            </div>
+          </div>
+
+          <!-- BUTTONS — using B2 (white card + orange halo + orange text) -->
+          <div class="absolute bottom-0 left-0 right-0 px-5 pb-6 pt-4 bg-gradient-to-t from-slate-50 via-slate-50/95 to-transparent">
+            <div class="flex items-center gap-2">
+              <button class="btn-base" style="background: white; color: #475569; border: 1px solid #E2E8F0; box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 4px 8px rgba(15,23,42,0.04); padding: 0 14px;">
+                <span class="halo-sm halo-muted">
+                  <i data-lucide="x" class="w-3 h-3" style="color: #E11D48"></i>
+                </span>
+                Not mine
+              </button>
+              <button class="btn-base btn-2 flex-1">
+                <span class="halo-sm halo-orange">
+                  <i data-lucide="check" class="w-3 h-3"></i>
+                </span>
+                Got it
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="mt-5 text-center">
+        <div class="text-sm font-semibold text-slate-900">1. Pending stack</div>
+        <div class="text-xs text-slate-500 mt-0.5">Colorful halo + amber glow · new button style B2</div>
+      </div>
+    </div>
+
+    <!-- ===== SCREEN 2: CARD DETAIL ===== -->
+    <div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="home-indicator"></div>
+
+        <div class="screen">
+          <div class="status-bar">
+            <span class="tab">9:30</span>
+            <span class="flex items-center gap-1.5">
+              <i data-lucide="signal" class="w-3.5 h-3.5"></i>
+              <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+              <i data-lucide="battery-full" class="w-4 h-4"></i>
+            </span>
+          </div>
+
+          <div class="px-5 pt-2 pb-3 flex items-center justify-between">
+            <button class="w-9 h-9 rounded-lg flex items-center justify-center hover:bg-slate-100">
+              <i data-lucide="x" class="w-5 h-5 text-slate-700"></i>
+            </button>
+            <div class="text-sm font-semibold text-slate-900">Edit transaction</div>
+            <button class="w-9 h-9 rounded-lg flex items-center justify-center hover:bg-slate-100">
+              <i data-lucide="trash-2" class="w-4 h-4 text-rose-600"></i>
+            </button>
+          </div>
+
+          <!-- Hero card with halo + glow -->
+          <div class="px-6 pb-4">
+            <div class="card-3d glow-amber shine p-5 overflow-hidden">
+              <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FCD34D 0%, #F59E0B 100%); border-radius: 22px 22px 0 0; z-index: 2;"></div>
+              <div class="relative" style="z-index: 3;">
+                <div class="flex items-start gap-3 mb-4">
+                  <div class="relative flex-shrink-0">
+                    <svg width="56" height="56" class="phase-ring">
+                      <circle cx="28" cy="28" r="24" stroke="#e2e8f0" stroke-width="4" fill="none"/>
+                      <circle cx="28" cy="28" r="24" stroke="#10b981" stroke-width="4" fill="none" stroke-dasharray="150.8" stroke-dashoffset="37.7" stroke-linecap="round"/>
+                    </svg>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                      <span class="halo-lg halo-fuel">
+                        <i data-lucide="fuel" class="w-5 h-5"></i>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <h2 class="text-lg font-semibold text-slate-900">HP Petrol Pump</h2>
+                      <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200 inline-flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Trusted
+                      </span>
+                    </div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">Andheri W · 9:28 AM today</div>
+                  </div>
+                </div>
+                <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-500">Amount</div>
+                <div class="flex items-baseline gap-2">
+                  <div class="text-3xl font-semibold tab tracking-tight text-slate-900">₹670</div>
+                  <i data-lucide="pencil" class="w-3.5 h-3.5 text-slate-400"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3-way bucket -->
+          <div class="px-6 mb-4">
+            <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-500 mb-2">Bucket</div>
+            <div class="tactile-toggle">
+              <button class="active">
+                <span class="halo-sm halo-personal"><i data-lucide="user" class="w-3 h-3"></i></span>
+                Personal
+              </button>
+              <button>
+                <span class="halo-sm halo-muted"><i data-lucide="briefcase" class="w-3 h-3"></i></span>
+                Business
+              </button>
+              <button>
+                <span class="halo-sm halo-muted"><i data-lucide="repeat" class="w-3 h-3"></i></span>
+                Bill back
+              </button>
+            </div>
+          </div>
+
+          <!-- Category chips -->
+          <div class="px-6 mb-4">
+            <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-500 mb-2">Category</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-900 text-white inline-flex items-center gap-1.5 shadow-stripe">
+                <i data-lucide="fuel" class="w-3 h-3"></i>
+                Fuel
+              </button>
+              <button class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-700 inline-flex items-center gap-1.5">
+                <i data-lucide="car" class="w-3 h-3"></i>
+                Transport
+              </button>
+              <button class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-700 inline-flex items-center gap-1.5">
+                <i data-lucide="utensils" class="w-3 h-3"></i>
+                Food
+              </button>
+              <button class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-500 inline-flex items-center gap-1.5">
+                <i data-lucide="plus" class="w-3 h-3"></i>
+                More
+              </button>
+            </div>
+          </div>
+
+          <!-- Glass-shine learning -->
+          <div class="px-6 mb-4">
+            <div class="glass-shine overflow-hidden">
+              <div class="relative px-4 py-3 z-10">
+                <div class="flex items-center gap-2 mb-2">
+                  <div class="w-7 h-7 rounded-full flex items-center justify-center" style="background: linear-gradient(180deg, #34D399 0%, #10B981 100%); box-shadow: 0 1px 2px rgba(16,185,129,0.4), inset 0 1px 0 rgba(255,255,255,0.4);">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-white"></i>
+                  </div>
+                  <span class="text-[13px] font-semibold text-emerald-900">Taco has learned HP Petrol</span>
+                  <span class="ml-auto text-[10px] font-semibold px-2 py-0.5 rounded-full text-white" style="background: linear-gradient(180deg, #34D399 0%, #10B981 100%); box-shadow: 0 1px 2px rgba(16,185,129,0.3);">14 silent</span>
+                </div>
+                <div class="flex items-center gap-1.5 mb-1.5">
+                  <span class="text-[9px] uppercase tracking-wider font-bold text-emerald-700 w-14">Tier</span>
+                  <div class="flex-1 flex gap-1">
+                    <div style="height: 5px; flex: 1; background: linear-gradient(180deg, #34D399 0%, #10B981 100%); border-radius: 99px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);"></div>
+                    <div style="height: 5px; flex: 1; background: linear-gradient(180deg, #34D399 0%, #10B981 100%); border-radius: 99px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);"></div>
+                    <div style="height: 5px; flex: 1; background: linear-gradient(180deg, #34D399 0%, #10B981 100%); border-radius: 99px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 0 8px rgba(16,185,129,0.5);"></div>
+                    <div style="height: 5px; flex: 1; background: rgba(16,185,129,0.18); border-radius: 99px;"></div>
+                  </div>
+                </div>
+                <div class="flex justify-between text-[9px] uppercase tracking-wider font-bold text-emerald-800/60 ml-[64px]">
+                  <span>App</span>
+                  <span>Jrn</span>
+                  <span class="text-emerald-900">Trusted</span>
+                  <span>Mstr</span>
+                </div>
+                <div class="text-[11px] text-emerald-900/80 mt-2.5 leading-relaxed">Next ₹500–₹800 will log silently. <button class="font-semibold text-emerald-900 hover:underline">Reset trust →</button></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Save — B2 style -->
+          <div class="absolute bottom-0 left-0 right-0 px-5 pb-6 pt-4 bg-gradient-to-t from-slate-50 via-slate-50/95 to-transparent">
+            <button class="btn-base btn-2 w-full">
+              <span class="halo-sm halo-orange">
+                <i data-lucide="check" class="w-3 h-3"></i>
+              </span>
+              Save changes
+            </button>
+          </div>
+
+        </div>
+      </div>
+      <div class="mt-5 text-center">
+        <div class="text-sm font-semibold text-slate-900">2. Card detail</div>
+        <div class="text-xs text-slate-500 mt-0.5">Halo icon · glow · glass learning · new save button</div>
+      </div>
+    </div>
+
+    <!-- ===== SCREEN 3: NOTIFICATION ===== -->
+    <div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="home-indicator"></div>
+
+        <div class="screen" style="background: linear-gradient(180deg, #0F172A 0%, #1E293B 60%, #334155 100%);">
+
+          <div class="status-bar dark">
+            <span class="tab">9:28</span>
+            <span class="flex items-center gap-1.5">
+              <i data-lucide="signal" class="w-3.5 h-3.5"></i>
+              <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+              <i data-lucide="battery-full" class="w-4 h-4"></i>
+            </span>
+          </div>
+
+          <div class="px-6 pt-6 pb-2 text-white">
+            <div class="text-[13px] font-medium opacity-70 mb-1 tab">Saturday, 23 May</div>
+            <div class="text-[80px] font-semibold leading-none tracking-tight tab">9:28</div>
+          </div>
+
+          <div class="px-4 mt-10">
+            <div class="card-3d glow-amber overflow-hidden" style="border-radius: 20px;">
+              <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FCD34D 0%, #F59E0B 100%); border-radius: 20px 20px 0 0; z-index: 2;"></div>
+
+              <div class="relative px-4 pt-3 pb-2 flex items-center gap-2 border-b border-slate-100" style="z-index: 3;">
+                <div class="w-6 h-6 rounded-md flex items-center justify-center text-white shadow-stripe" style="background: linear-gradient(180deg, #FB923C 0%, #EA580C 100%);">
+                  <i data-lucide="receipt" class="w-3.5 h-3.5"></i>
+                </div>
+                <div class="flex-1 text-[11px] font-semibold text-slate-700">Taco</div>
+                <div class="text-[10px] text-slate-400 tab">just now</div>
+              </div>
+
+              <div class="relative px-4 py-3 flex items-start gap-3" style="z-index: 3;">
+                <div class="relative flex-shrink-0">
+                  <svg width="44" height="44" class="phase-ring">
+                    <circle cx="22" cy="22" r="18" stroke="#e2e8f0" stroke-width="3" fill="none"/>
+                    <circle cx="22" cy="22" r="18" stroke="#10b981" stroke-width="3" fill="none" stroke-dasharray="113" stroke-dashoffset="28" stroke-linecap="round"/>
+                  </svg>
+                  <div class="absolute inset-0 flex items-center justify-center">
+                    <span class="halo-md halo-fuel" style="width: 28px; height: 28px;">
+                      <i data-lucide="fuel" class="w-3.5 h-3.5"></i>
+                    </span>
+                  </div>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap mb-0.5">
+                    <span class="text-sm font-semibold text-slate-900">HP Petrol Pump</span>
+                    <span class="text-[10px] font-medium px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200">Trusted</span>
+                  </div>
+                  <div class="text-[11px] text-slate-500">Fuel · ICICI ••4521</div>
+                  <div class="flex items-baseline gap-2 mt-1">
+                    <span class="text-lg font-semibold tab text-slate-900">₹670</span>
+                    <span class="text-[10px] font-medium px-1.5 py-0.5 rounded ring-1 inline-flex items-center gap-1" style="background: linear-gradient(180deg, #E0F2FE 0%, #BAE6FD 100%); color: #0369A1; border-color: #7DD3FC;">
+                      <i data-lucide="user" class="w-2.5 h-2.5"></i>Personal
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Actions — B2 style -->
+              <div class="relative px-3 pb-3 pt-2 flex items-center gap-2 border-t border-slate-100" style="z-index: 3;">
+                <button class="btn-base btn-2 flex-1" style="height: 36px; padding: 0 12px; font-size: 12px;">
+                  <span class="halo-sm halo-orange" style="width: 18px; height: 18px;">
+                    <i data-lucide="check" class="w-2.5 h-2.5"></i>
+                  </span>
+                  Got it
+                </button>
+                <button class="btn-base flex-1" style="height: 36px; padding: 0 12px; font-size: 12px; background: white; color: #475569; border: 1px solid #E2E8F0;">
+                  <span class="halo-sm halo-muted" style="width: 18px; height: 18px;">
+                    <i data-lucide="x" class="w-2.5 h-2.5" style="color: #E11D48"></i>
+                  </span>
+                  Not mine
+                </button>
+                <button class="w-9 h-9 rounded-lg flex items-center justify-center bg-white border border-slate-200 hover:bg-slate-50 shadow-stripe">
+                  <i data-lucide="layers" class="w-3.5 h-3.5 text-slate-700"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-2 rounded-xl px-3 py-2.5 flex items-center gap-2.5 bg-white/10 backdrop-blur border border-white/15">
+              <div class="w-5 h-5 rounded-md flex items-center justify-center text-white" style="background: linear-gradient(180deg, #FB923C 0%, #EA580C 100%);">
+                <i data-lucide="receipt" class="w-3 h-3"></i>
+              </div>
+              <div class="flex-1 text-[11px] text-white">
+                <div class="font-semibold">Taco · 2h ago</div>
+                <div class="opacity-70">3 transactions still waiting</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="absolute" style="bottom: 32px; left: 0; right: 0; text-align: center;">
+            <div class="text-[11px] font-medium text-white/50">
+              Hold Got it to confirm without unlocking
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="mt-5 text-center">
+        <div class="text-sm font-semibold text-slate-900">3. Lock-screen notification</div>
+        <div class="text-xs text-slate-500 mt-0.5">Same halo + glow language at notification scale</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============================================================== -->
+  <!-- BUTTON GALLERY — 12 designs                                      -->
+  <!-- ============================================================== -->
+  <section class="bg-white rounded-2xl border border-slate-200/70 shadow-stripe p-6 mb-8">
+    <div class="mb-5">
+      <h2 class="text-xl font-semibold tracking-tight text-slate-900">Button gallery — 12 designs</h2>
+      <p class="text-sm text-slate-500 mt-1">All consistent with the brand language. Tell me which one(s) you want as the primary CTA and I'll lock it across all screens. Currently using <b class="text-orange-600">B2 — White card + orange halo + orange text</b>.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+
+      <!-- B1 — current v0.5 -->
+      <div class="rounded-xl border border-slate-200 p-5 bg-slate-50">
+        <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-400 mb-3">B1 — Solid orange gradient</div>
+        <button class="btn-base btn-1 w-full">
+          <i data-lucide="check" class="w-4 h-4" style="stroke-width: 2.5"></i>
+          Got it
+        </button>
+        <div class="text-[11px] text-slate-500 mt-3">v0.5 style. Bold and loud. <b class="text-rose-600">You said this feels dated.</b></div>
+      </div>
+
+      <!-- B2 — recommended -->
+      <div class="rounded-xl border-2 border-orange-300 p-5 bg-gradient-to-br from-orange-50 to-amber-50 relative">
+        <span class="absolute top-2 right-2 text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-orange-500 text-white">★ Recommended</span>
+        <div class="text-[10px] uppercase tracking-wider font-semibold text-orange-700 mb-3">B2 — White + orange halo + orange text</div>
+        <button class="btn-base btn-2 w-full">
+          <span class="halo-sm halo-orange">
+            <i data-lucide="check" class="w-3 h-3"></i>
+          </span>
+          Got it
+        </button>
+        <div class="text-[11px] text-slate-700 mt-3">White card material, colored halo carries the brand. Soft orange shadow underneath. Matches the toggle's icon halo pattern.</div>
+      </div>
+
+      <!-- B3 — soft tint -->
+      <div class="rounded-xl border border-slate-200 p-5 bg-slate-50">
+        <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-400 mb-3">B3 — Soft orange tint</div>
+        <button class="btn-base btn-3 w-full">
+          <i data-lucide="check" class="w-4 h-4"></i>
+          Got it
+        </button>
+        <div class="text-[11px] text-slate-500 mt-3">Subtle peach background. Very gentle. Could feel timid for a primary CTA.</div>
+      </div>
+
+      <!-- B4 — outlined -->
+      <div class="rounded-xl border border-slate-200 p-5 bg-slate-50">
+        <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-400 mb-3">B4 — Outlined orange</div>
+        <button class="btn-base btn-4 w-full">
+          <i data-lucide="check" class="w-4 h-4"></i>
+          Got it
+        </button>
+        <div class="text-[11px] text-slate-500 mt-3">Just border + text. Classic outline button. Reads quieter than fill.</div>
+      </div>
+
+      <!-- B5 — dark + orange -->
+      <div class="rounded-xl border border-slate-200 p-5 bg-slate-50">
+        <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-400 mb-3">B5 — Slate-900 + orange halo</div>
+        <button class="btn-base btn-5 w-full">
+          <span class="halo-sm halo-orange">
+            <i data-lucide="check" class="w-3 h-3"></i>
+          </span>
+          Got it
+        </button>
+        <div class="text-[11px] text-slate-500 mt-3">Dark premium. Inverse of B2. Strong but not orange-loud.</div>
+      </div>
+
+      <!-- B6 — orange dot indicator -->
+      <div class="rounded-xl border border-slate-200 p-5 bg-slate-50">
+        <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-400 mb-3">B6 — White + orange dot</div>
+        <button class="btn-base btn-6 w-full">
+          Got it
+          <i data-lucide="check" class="w-4 h-4" style="color: #475569"></i>
+        </button>
+        <div class="text-[11px] text-slate-500 mt-3">Tiny orange dot as the only brand color. Most minimalist. Reads as "ready" indicator.</div>
+      </div>
+
+      <!-- B7 — glass shine -->
+      <div class="rounded-xl border border-slate-200 p-5 bg-slate-50">
+        <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-400 mb-3">B7 — Glass-shine orange</div>
+        <button class="btn-base btn-7 w-full">
+          <i data-lucide="check" class="w-4 h-4"></i>
+          Got it
+        </button>
+        <div class="text-[11px] text-slate-500 mt-3">Like the learning callout treatment. Premium-feeling but might be too "glassy" for a primary action.</div>
+      </div>
+
+      <!-- B8 — two-tone -->
+      <div class="rounded-xl border border-slate-200 p-5 bg-slate-50">
+        <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-400 mb-3">B8 — Two-tone split</div>
+        <button class="btn-base btn-8 w-full" style="padding: 0;">
+          <span class="b8-icon" style="height: 44px;">
+            <i data-lucide="check" class="w-4 h-4"></i>
+          </span>
+          <span class="b8-text">Got it</span>
+        </button>
+        <div class="text-[11px] text-slate-500 mt-3">Visual split between icon (orange) and text (slate). Distinctive but unusual.</div>
+      </div>
+
+      <!-- B9 — ghost dashed -->
+      <div class="rounded-xl border border-slate-200 p-5 bg-slate-50">
+        <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-400 mb-3">B9 — Dashed ghost</div>
+        <button class="btn-base btn-9 w-full">
+          <i data-lucide="check" class="w-4 h-4"></i>
+          Got it
+        </button>
+        <div class="text-[11px] text-slate-500 mt-3">Very quiet. Reads as secondary. Probably too soft for primary.</div>
+      </div>
+
+      <!-- B10 — outlined slate -->
+      <div class="rounded-xl border border-slate-200 p-5 bg-slate-50">
+        <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-400 mb-3">B10 — Slate outline + orange icon</div>
+        <button class="btn-base btn-10 w-full">
+          <i data-lucide="check" class="w-4 h-4" style="color: #EA580C"></i>
+          Got it
+        </button>
+        <div class="text-[11px] text-slate-500 mt-3">Strong slate border + brand-orange icon only. Confident, restrained.</div>
+      </div>
+
+      <!-- B11 — colored shadow only -->
+      <div class="rounded-xl border border-slate-200 p-5 bg-slate-50">
+        <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-400 mb-3">B11 — White with orange-glow shadow</div>
+        <button class="btn-base btn-11 w-full">
+          <i data-lucide="check" class="w-4 h-4"></i>
+          Got it
+        </button>
+        <div class="text-[11px] text-slate-500 mt-3">White button with a soft orange ambient shadow underneath. Floats premium.</div>
+      </div>
+
+      <!-- B12 — raised key cap -->
+      <div class="rounded-xl border border-slate-200 p-5 bg-slate-50">
+        <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-400 mb-3">B12 — White raised key cap</div>
+        <button class="btn-base btn-12 w-full">
+          <span class="halo-sm halo-orange">
+            <i data-lucide="check" class="w-3 h-3"></i>
+          </span>
+          Got it
+        </button>
+        <div class="text-[11px] text-slate-500 mt-3">Physical-feeling raised button with bottom shadow + inset highlight. Most tactile.</div>
+      </div>
+
+    </div>
+
+    <div class="mt-6 p-4 rounded-xl bg-orange-50 border border-orange-200">
+      <div class="text-[10px] uppercase tracking-wider font-semibold text-orange-700 mb-2">My honest pick</div>
+      <p class="text-[13px] text-slate-700 leading-relaxed">
+        <b class="text-slate-900">B2</b> is my recommendation. It's the most "on-brand" with what we've built — white card material matches the Pending Card, orange halo matches the bucket toggle's halo pattern, and the soft orange shadow underneath echoes the category glow on the main card. Everything in the screen speaks the same language.
+        <br><br>
+        Second choices: <b class="text-slate-900">B11</b> (white + orange glow shadow) if you want even less orange. <b class="text-slate-900">B12</b> (raised key cap) if you want maximum tactility. <b class="text-slate-900">B5</b> (dark + orange halo) if you want premium-and-different — but it would make the CTA feel like a separate language from the rest of the screen.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== ANATOMY ZOOM-INS ===== -->
+  <section class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+
+    <div class="bg-white rounded-2xl border border-slate-200/70 shadow-stripe p-6">
+      <div class="text-[10px] uppercase tracking-[0.14em] font-semibold text-slate-400 mb-3">Category halo gallery</div>
+      <div class="grid grid-cols-4 gap-3 mb-3">
+        <div class="text-center">
+          <span class="halo-md halo-fuel mx-auto">
+            <i data-lucide="fuel" class="w-4 h-4"></i>
+          </span>
+          <div class="text-[10px] text-slate-500 mt-1.5 font-medium">Fuel</div>
+        </div>
+        <div class="text-center">
+          <span class="halo-md halo-food mx-auto">
+            <i data-lucide="utensils" class="w-4 h-4"></i>
+          </span>
+          <div class="text-[10px] text-slate-500 mt-1.5 font-medium">Food</div>
+        </div>
+        <div class="text-center">
+          <span class="halo-md halo-transport mx-auto">
+            <i data-lucide="car" class="w-4 h-4"></i>
+          </span>
+          <div class="text-[10px] text-slate-500 mt-1.5 font-medium">Transport</div>
+        </div>
+        <div class="text-center">
+          <span class="halo-md halo-shopping mx-auto">
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          </span>
+          <div class="text-[10px] text-slate-500 mt-1.5 font-medium">Shopping</div>
+        </div>
+      </div>
+      <ul class="text-[11px] text-slate-600 space-y-1 mt-3">
+        <li>· <b class="text-slate-900">One language</b> — same gradient halo style as the toggle</li>
+        <li>· <b class="text-slate-900">Category-specific color</b> — fuel = amber, food = emerald, transport = sky, shopping = pink</li>
+        <li>· <b class="text-slate-900">Sits inside the phase ring</b> on the main card</li>
+        <li>· <b class="text-slate-900">Bank logo for v1.1+</b> — ICICI/HDFC/SBI marks would replace generic category, even better</li>
+      </ul>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200/70 shadow-stripe p-6">
+      <div class="text-[10px] uppercase tracking-[0.14em] font-semibold text-slate-400 mb-3">Card glow comparison</div>
+      <div class="grid grid-cols-2 gap-3 mb-3">
+        <div>
+          <div class="card-3d p-3 overflow-hidden mb-2">
+            <div class="text-[10px] font-semibold text-slate-700">No glow</div>
+            <div class="text-[18px] font-semibold tab text-slate-900">₹670</div>
+          </div>
+          <div class="text-[10px] text-slate-500 text-center">v0.5 (neutral shadow only)</div>
+        </div>
+        <div>
+          <div class="card-3d glow-amber shine p-3 overflow-hidden mb-2 relative">
+            <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FCD34D 0%, #F59E0B 100%); border-radius: 22px 22px 0 0; z-index: 2;"></div>
+            <div class="relative" style="z-index: 3;">
+              <div class="text-[10px] font-semibold text-slate-700">+ amber glow</div>
+              <div class="text-[18px] font-semibold tab text-slate-900">₹670</div>
+            </div>
+          </div>
+          <div class="text-[10px] text-orange-600 text-center font-semibold">v0.6 (amber glow + shine)</div>
+        </div>
+      </div>
+      <ul class="text-[11px] text-slate-600 space-y-1 mt-3">
+        <li>· <b class="text-slate-900">Two new layers</b> — amber-tinted ambient shadow + diagonal shine</li>
+        <li>· <b class="text-slate-900">Color matches the category</b> — fuel = amber, food = emerald, etc.</li>
+        <li>· <b class="text-slate-900">Glow extends BEYOND the card</b> — premium "earned" feel</li>
+        <li>· <b class="text-slate-900">Same family as the learning callout's emerald glow</b> — consistent language</li>
+      </ul>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200/70 shadow-stripe p-6">
+      <div class="text-[10px] uppercase tracking-[0.14em] font-semibold text-slate-400 mb-3">Bank logo idea (v1.1+)</div>
+      <div class="bg-slate-50 rounded-xl p-3 mb-3 border border-slate-200">
+        <div class="flex items-center gap-2.5">
+          <span class="halo-md halo-fuel"><i data-lucide="fuel" class="w-4 h-4"></i></span>
+          <div class="flex-1">
+            <div class="text-[12px] font-semibold text-slate-900">HP Petrol</div>
+            <div class="text-[10px] text-slate-500 flex items-center gap-1 mt-0.5">
+              <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-white border border-slate-200">
+                <span class="w-3 h-3 rounded flex items-center justify-center text-[7px] font-bold text-white" style="background: linear-gradient(180deg, #F37020 0%, #B71C2F 100%);">IC</span>
+                <span class="font-semibold text-slate-700 text-[10px]">ICICI</span>
+              </span>
+              · ••4521 · 9:28 AM
+            </div>
+          </div>
+        </div>
+      </div>
+      <ul class="text-[11px] text-slate-600 space-y-1">
+        <li>· <b class="text-slate-900">Bank chip replaces text-only "ICICI"</b></li>
+        <li>· <b class="text-slate-900">Recognition without effort</b> — user sees the brand mark, knows the account</li>
+        <li>· <b class="text-slate-900">Defer to v1.1</b> — minor visual lift, not core to v1 launch</li>
+        <li>· <b class="text-slate-900">Risk:</b> requires licensing approval from each bank for logo use in third-party app</li>
+      </ul>
+    </div>
+
+  </section>
+
+  <div class="demo-box mb-6">
+    <h4>What's locked, what's open</h4>
+    <ul class="space-y-1">
+      <li>· <b>Locked</b>: CCV color language (slate-50 + white cards + status chips), Inter typography, tabular numerals, the phase-ring trust ladder, the tactile bucket toggle with colored halos, the glass-shine learning callout, the 3D card with category-tinted glow.</li>
+      <li>· <b>Locked</b>: category icons are now colorful gradient halos matching the toggle's halo system. Fuel = amber, food = emerald, transport = sky, shopping = pink.</li>
+      <li>· <b>Open</b>: which of the 12 buttons becomes the primary CTA. I've applied <b>B2</b> across all three screens for now. Pick the one you want, or ask me to redesign a hybrid.</li>
+      <li>· <b>v1.1+ idea</b>: real bank logos (ICICI, HDFC, SBI) shown as small chips next to the account number. Lifts UX, but needs licensing per bank.</li>
+      <li>· <b>v0.7 candidates if we keep iterating</b>: real merchant favicons (HP Petrol's logo, Zomato's logo) in addition to category halos. Custom illustration for empty states. Onboarding screen, Day view, Month view in the same language.</li>
+    </ul>
+  </div>
+
+  <div class="text-center text-[11px] text-slate-400">
+    v0.6 · 23 May 2026 · CCV design language + colorful halos + amber card glow + 12-button gallery
+  </div>
+
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => { lucide.createIcons(); });
+</script>
+
+</body>
+</html>

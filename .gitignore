@@ -1,0 +1,64 @@
+# Dependencies
+node_modules/
+build-tools/node_modules/
+
+# Expo
+.expo/
+.expo-shared/
+dist/
+web-build/
+
+# Native
+*.orig.*
+*.jks
+*.p12
+*.key
+*.mobileprovision
+android/
+ios/
+
+# Metro
+.metro-health-check*
+
+# Debug logs
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+
+# Local env files
+.env
+.env.local
+.env.*.local
+
+# TypeScript
+*.tsbuildinfo
+expo-env.d.ts
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Test output
+coverage/
+
+# EAS
+.easignore
+
+# Sentry
+.sentryclirc
+
+# OS clutter
+Thumbs.db
+desktop.ini
+
+# Local SQLite snapshots (if any)
+*.db
+*.db-journal
+*.sqlite
+*.sqlite-journal

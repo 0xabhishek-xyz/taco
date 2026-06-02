@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Taco — v0.8  ·  original brand palette on white</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  :root {
+    /* Canvas */
+    --bg:           #FFFFFF;          /* PURE WHITE */
+    --card:         #FFFFFF;
+    --border:       #E7EDE0;          /* sage-tinted */
+    --border-top:   #F0F4EA;
+    --border-soft:  #F4F7EE;
+
+    /* Ink — warm near-black with green undertone */
+    --ink:          #1A2A1F;
+    --ink-mid:      #4F5C4F;
+    --ink-soft:     #7A8579;
+    --ink-faint:   #A5AFA1;
+
+    /* Brand deep — dark forest green */
+    --brand-deep:   #1A3324;
+    --brand-mid:    #2D4A36;
+    --brand-soft:   #4F6B53;
+
+    /* Primary accent — minty yellow-green */
+    --mint-light:   #E5EFA8;
+    --mint:         #C8D670;
+    --mint-deep:    #A4B14E;
+    --mint-deeper:  #7F8A38;
+
+    /* Highlight — buttery yellow */
+    --butter-light: #FFF8D4;
+    --butter:       #F5DC8E;
+    --butter-deep:  #D9B847;
+
+    /* Buckets */
+    --personal:      #A7B8D9;
+    --personal-deep: #4A5E8C;
+    --business:      #7A9075;
+    --business-deep: #3F5640;
+    --billback:      #B7A37C;
+
+    /* Status */
+    --error:   #C28B7A;
+    --warning: #D9B847;
+  }
+
+  body {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .tab { font-variant-numeric: tabular-nums; }
+
+  /* Brand-tinted shadows on white */
+  .shadow-soft    { box-shadow: 0 1px 2px 0 rgba(26,51,36,0.04), 0 6px 16px -6px rgba(26,51,36,0.08); }
+  .shadow-soft-lg { box-shadow: 0 2px 4px 0 rgba(26,51,36,0.04), 0 16px 36px -10px rgba(26,51,36,0.10); }
+
+  .phase-ring { transform: rotate(-90deg); }
+
+  /* === 3D CARD (white on white, distinguished by border + shadow) === */
+  .card-3d {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FDFDFA 100%);
+    border: 1px solid var(--border);
+    border-top-color: var(--border-top);
+    border-radius: 22px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      0 1px 2px rgba(26, 51, 36, 0.05),
+      0 4px 10px rgba(26, 51, 36, 0.06),
+      0 16px 30px rgba(26, 51, 36, 0.08);
+    position: relative;
+  }
+
+  /* === Internal tint variants === */
+  /* Butter yellow tint for FUEL category */
+  .card-tint-butter {
+    background:
+      linear-gradient(135deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 32%),
+      linear-gradient(180deg, #FFF8D4 0%, #FFFDF0 40%, #FFFFFF 100%);
+    border: 1px solid #F0E398;
+    border-top-color: #F8EDB5;
+    border-radius: 22px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      0 1px 2px rgba(26, 51, 36, 0.05),
+      0 4px 10px rgba(26, 51, 36, 0.06),
+      0 16px 30px rgba(26, 51, 36, 0.08);
+    position: relative; overflow: hidden;
+  }
+  .card-tint-butter::after {
+    content: ''; position: absolute; top: -20%; left: -10%;
+    width: 50%; height: 200%;
+    background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,0.30) 50%, transparent 65%);
+    transform: rotate(15deg); pointer-events: none;
+  }
+
+  /* Mint tint for FOOD */
+  .card-tint-mint {
+    background:
+      linear-gradient(135deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 32%),
+      linear-gradient(180deg, #E5EFA8 0%, #F2F6D8 40%, #FFFFFF 100%);
+    border: 1px solid #C8D670; border-top-color: #DDE5A6;
+    border-radius: 22px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1),
+      0 1px 2px rgba(26, 51, 36, 0.05),
+      0 4px 10px rgba(26, 51, 36, 0.06),
+      0 16px 30px rgba(26, 51, 36, 0.08);
+    position: relative; overflow: hidden;
+  }
+
+  /* Dusty blue tint for TRANSPORT */
+  .card-tint-blue {
+    background:
+      linear-gradient(135deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 32%),
+      linear-gradient(180deg, #D9E2F2 0%, #EBF0F9 40%, #FFFFFF 100%);
+    border: 1px solid #A7B8D9; border-top-color: #C2D0E5;
+    border-radius: 22px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1),
+      0 1px 2px rgba(26, 51, 36, 0.05),
+      0 4px 10px rgba(26, 51, 36, 0.06),
+      0 16px 30px rgba(26, 51, 36, 0.08);
+    position: relative; overflow: hidden;
+  }
+
+  /* Dusty rose for SHOPPING */
+  .card-tint-rose {
+    background:
+      linear-gradient(135deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 32%),
+      linear-gradient(180deg, #F5DAD8 0%, #FAEBE8 40%, #FFFFFF 100%);
+    border: 1px solid #E5B8B5; border-top-color: #ECC7C5;
+    border-radius: 22px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1),
+      0 1px 2px rgba(26, 51, 36, 0.05),
+      0 4px 10px rgba(26, 51, 36, 0.06),
+      0 16px 30px rgba(26, 51, 36, 0.08);
+    position: relative; overflow: hidden;
+  }
+
+  .card-peek {
+    background: linear-gradient(180deg, #FAFBF7 0%, #F4F7EE 100%);
+    border: 1px solid var(--border); border-bottom: none;
+    border-radius: 22px 22px 0 0;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 -2px 8px rgba(26, 51, 36, 0.04);
+  }
+
+  /* === TACTILE TOGGLE === */
+  .tactile-toggle {
+    display: inline-flex; width: 100%; padding: 4px;
+    background: linear-gradient(180deg, #E7EDE0 0%, #F0F4EA 100%);
+    border-radius: 14px;
+    box-shadow: inset 0 2px 5px rgba(26, 51, 36, 0.08),
+      inset 0 1px 1px rgba(26, 51, 36, 0.04),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.6),
+      0 1px 0 rgba(255, 255, 255, 1);
+  }
+  .tactile-toggle button {
+    flex: 1; height: 42px; padding: 0 12px;
+    border-radius: 10px;
+    font-size: 13px; font-weight: 600;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    transition: all 200ms ease;
+    color: var(--ink-mid); background: transparent;
+  }
+  .tactile-toggle button.active {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FDFDFA 100%);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(26, 51, 36, 0.10),
+      0 3px 6px rgba(26, 51, 36, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      inset 0 -1px 0 rgba(26, 51, 36, 0.04);
+  }
+
+  /* === ICON HALOS === */
+  .halo-sm { width: 22px; height: 22px; border-radius: 99px;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .halo-md { width: 36px; height: 36px; border-radius: 99px;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .halo-lg { width: 44px; height: 44px; border-radius: 99px;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+  .halo-personal {
+    background: linear-gradient(180deg, #C2D0E5 0%, #A7B8D9 100%);
+    color: white;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 1px 2px rgba(74, 94, 140, 0.4);
+  }
+  .halo-business {
+    background: linear-gradient(180deg, #95AD92 0%, #7A9075 100%);
+    color: white;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 1px 2px rgba(63, 86, 64, 0.4);
+  }
+  .halo-billback {
+    background: linear-gradient(180deg, #C9B894 0%, #B7A37C 100%);
+    color: white;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 1px 2px rgba(141, 117, 75, 0.4);
+  }
+  .halo-fuel {
+    background: linear-gradient(180deg, #FBE89A 0%, #F5DC8E 100%);
+    color: var(--brand-deep);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 2px 4px rgba(217, 184, 71, 0.4);
+  }
+  .halo-mint {
+    background: linear-gradient(180deg, #DDE5A6 0%, #C8D670 100%);
+    color: var(--brand-deep);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 2px 4px rgba(164, 177, 78, 0.45);
+  }
+  .halo-rose {
+    background: linear-gradient(180deg, #E5B8B5 0%, #C28B7A 100%);
+    color: white;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 2px 4px rgba(194, 139, 122, 0.4);
+  }
+  .halo-muted { background: rgba(26,51,36,0.06); color: var(--ink-faint); }
+
+  /* === GLASS SHINE (learning callout — now minty) === */
+  .glass-shine {
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 35%),
+      linear-gradient(180deg, #E5EFA8 0%, #DDE5A6 100%);
+    border: 1px solid #A4B14E; border-top-color: #C8D670;
+    border-radius: 18px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      inset 0 -1px 0 rgba(127, 138, 56, 0.15),
+      0 4px 14px rgba(164, 177, 78, 0.20),
+      0 10px 28px rgba(164, 177, 78, 0.12),
+      0 1px 3px rgba(26, 51, 36, 0.05);
+    position: relative; overflow: hidden;
+  }
+  .glass-shine::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 50%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, transparent 100%);
+    border-radius: 18px 18px 0 0; pointer-events: none;
+  }
+  .glass-shine::after {
+    content: ''; position: absolute; top: -20%; left: -10%;
+    width: 50%; height: 200%;
+    background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,0.40) 50%, transparent 65%);
+    transform: rotate(15deg); pointer-events: none;
+  }
+
+  /* === PHONE === */
+  .phone { width: 390px; height: 844px; border-radius: 50px;
+    background: #1A3324; padding: 11px;
+    box-shadow: 0 4px 10px rgba(26,51,36,0.10), 0 20px 50px rgba(26,51,36,0.15);
+    position: relative; }
+  .phone .screen { width: 100%; height: 100%; border-radius: 40px;
+    overflow: hidden; position: relative; background: var(--bg); }
+  .phone .notch { position: absolute; top: 16px; left: 50%;
+    transform: translateX(-50%); width: 112px; height: 28px;
+    background: #1A3324; border-radius: 0 0 16px 16px; z-index: 50; }
+  .phone .home-indicator { position: absolute; bottom: 9px; left: 50%;
+    transform: translateX(-50%); width: 130px; height: 4px;
+    border-radius: 99px; background: rgba(26,51,36,0.30); z-index: 50; }
+  .status-bar { height: 50px; padding: 16px 24px 0;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; font-weight: 600; color: var(--ink);
+    position: relative; z-index: 10; }
+  .status-bar.dark { color: #DDE5A6; }
+
+  /* === COMPACT BUTTONS === */
+  .btn-pill {
+    height: 40px; padding: 0 18px;
+    border-radius: 99px;
+    font-size: 13px; font-weight: 600;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    transition: all 200ms ease;
+  }
+  .btn-icon-circle {
+    width: 40px; height: 40px; border-radius: 99px;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: all 200ms ease;
+  }
+
+  /* Primary CTA — white + mint halo + dark green text */
+  .btn-primary {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FDFDFA 100%);
+    color: var(--brand-deep);
+    border: 1px solid #DDE5A6;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,1),
+      0 1px 2px rgba(26,51,36,0.05),
+      0 4px 10px rgba(164, 177, 78, 0.20);
+  }
+  .btn-primary:hover { background: #FCFDF5; }
+
+  .btn-quiet-circle {
+    background: white;
+    color: var(--ink-mid);
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(26,51,36,0.04);
+  }
+
+  .demo-box { background: var(--brand-deep); color: #DDE5A6;
+    border-radius: 12px; padding: 14px 16px; }
+  .demo-box h4 { color: var(--mint); font-size: 10px; font-weight: 700;
+    letter-spacing: .14em; text-transform: uppercase; margin-bottom: 6px; }
+  .demo-box ul { font-size: 12px; line-height: 1.55; }
+  .demo-box li { color: #DDE5A6; }
+  .demo-box b { color: #fff; font-weight: 600; }
+</style>
+</head>
+<body class="text-slate-900 min-h-screen" style="background: #F4F7EE;">
+
+<div class="max-w-[1450px] mx-auto px-6 py-10">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur border rounded-2xl shadow-soft mb-8" style="border-color: var(--border);">
+    <div class="px-5 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center shadow-soft" style="background: linear-gradient(135deg, #DDE5A6 0%, #C8D670 100%);">
+          <i data-lucide="receipt" class="w-4 h-4" style="color: var(--brand-deep)"></i>
+        </div>
+        <div>
+          <div class="text-[11px] uppercase tracking-[0.14em] font-semibold" style="color: var(--mint-deeper)">Taco · UI prototype · v0.8</div>
+          <div class="text-sm font-semibold" style="color: var(--ink)">Original brand palette · minty green + butter yellow + forest on pure white</div>
+        </div>
+      </div>
+      <span class="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-full" style="background: var(--mint-light); color: var(--mint-deeper); border: 1px solid var(--mint);">
+        <i data-lucide="flask-conical" class="w-3 h-3"></i> Palette swap of v0.7
+      </span>
+    </div>
+  </header>
+
+  <!-- What changed -->
+  <div class="bg-white rounded-2xl border shadow-soft p-5 mb-8" style="border-color: var(--border);">
+    <h1 class="text-2xl font-semibold tracking-tight" style="color: var(--ink)">What changed from v0.7</h1>
+    <div class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-sm" style="color: var(--ink-mid)">
+      <div class="flex gap-2"><span style="color: var(--mint-deeper); font-weight: 700;">①</span> <span><b style="color: var(--ink); font-weight: 600;">Pure white background.</b> No more slate-50. Cards differentiate via sage-tinted border + brand-warm shadow.</span></div>
+      <div class="flex gap-2"><span style="color: var(--mint-deeper); font-weight: 700;">②</span> <span><b style="color: var(--ink); font-weight: 600;">Orange → minty yellow-green.</b> Primary accent on CTAs, halos, the header is the brand mint. Orange retired completely.</span></div>
+      <div class="flex gap-2"><span style="color: var(--mint-deeper); font-weight: 700;">③</span> <span><b style="color: var(--ink); font-weight: 600;">Amber tint → butter yellow.</b> The Fuel card's internal tint is now buttery yellow — softer, on-brand, still warm/energy.</span></div>
+      <div class="flex gap-2"><span style="color: var(--mint-deeper); font-weight: 700;">④</span> <span><b style="color: var(--ink); font-weight: 600;">Learning callout shifted to mint.</b> Was emerald — now uses the brand mint-green palette so it ties to the CTA.</span></div>
+    </div>
+  </div>
+
+  <!-- COLOR STORY -->
+  <div class="bg-white rounded-2xl border shadow-soft p-6 mb-8" style="border-color: var(--border);">
+    <div class="mb-5">
+      <h2 class="text-xl font-semibold tracking-tight" style="color: var(--ink)">The palette</h2>
+      <p class="text-sm mt-1" style="color: var(--ink-mid)">Pure white canvas. Forest green for text and deep moments. Minty yellow-green as the only saturated accent — small doses, where they matter. Butter yellow for highlights. Dusty blue for Personal. Sage green for Business.</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-6 gap-3">
+      <div>
+        <div class="h-20 rounded-lg" style="background: #FFFFFF; border: 1px solid var(--border);"></div>
+        <div class="text-[11px] font-semibold mt-2" style="color: var(--ink)">Canvas</div>
+        <div class="text-[10px] tab" style="color: var(--ink-soft)">#FFFFFF</div>
+      </div>
+      <div>
+        <div class="h-20 rounded-lg" style="background: var(--brand-deep);"></div>
+        <div class="text-[11px] font-semibold mt-2" style="color: var(--ink)">Forest deep</div>
+        <div class="text-[10px] tab" style="color: var(--ink-soft)">#1A3324</div>
+      </div>
+      <div>
+        <div class="h-20 rounded-lg" style="background: var(--mint);"></div>
+        <div class="text-[11px] font-semibold mt-2" style="color: var(--ink)">Minty green</div>
+        <div class="text-[10px] tab" style="color: var(--ink-soft)">#C8D670</div>
+      </div>
+      <div>
+        <div class="h-20 rounded-lg" style="background: var(--butter);"></div>
+        <div class="text-[11px] font-semibold mt-2" style="color: var(--ink)">Butter</div>
+        <div class="text-[10px] tab" style="color: var(--ink-soft)">#F5DC8E</div>
+      </div>
+      <div>
+        <div class="h-20 rounded-lg" style="background: var(--personal);"></div>
+        <div class="text-[11px] font-semibold mt-2" style="color: var(--ink)">Personal</div>
+        <div class="text-[10px] tab" style="color: var(--ink-soft)">#A7B8D9</div>
+      </div>
+      <div>
+        <div class="h-20 rounded-lg" style="background: var(--business);"></div>
+        <div class="text-[11px] font-semibold mt-2" style="color: var(--ink)">Business</div>
+        <div class="text-[10px] tab" style="color: var(--ink-soft)">#7A9075</div>
+      </div>
+    </div>
+
+    <div class="mt-4 grid grid-cols-4 gap-3">
+      <div>
+        <div class="h-12 rounded-lg" style="background: var(--mint-light);"></div>
+        <div class="text-[10px] mt-1.5" style="color: var(--ink-soft)">Mint light · #E5EFA8</div>
+      </div>
+      <div>
+        <div class="h-12 rounded-lg" style="background: var(--mint-deep);"></div>
+        <div class="text-[10px] mt-1.5" style="color: var(--ink-soft)">Mint deep · #A4B14E</div>
+      </div>
+      <div>
+        <div class="h-12 rounded-lg" style="background: var(--butter-light);"></div>
+        <div class="text-[10px] mt-1.5" style="color: var(--ink-soft)">Butter light · #FFF8D4</div>
+      </div>
+      <div>
+        <div class="h-12 rounded-lg" style="background: var(--butter-deep);"></div>
+        <div class="text-[10px] mt-1.5" style="color: var(--ink-soft)">Butter deep · #D9B847</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHONES -->
+  <section class="grid grid-cols-1 md:grid-cols-3 gap-12 justify-items-center mb-12">
+
+    <!-- ===== SCREEN 1: PENDING STACK ===== -->
+    <div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="home-indicator"></div>
+
+        <div class="screen">
+          <div class="status-bar">
+            <span class="tab">9:30</span>
+            <span class="flex items-center gap-1.5">
+              <i data-lucide="signal" class="w-3.5 h-3.5"></i>
+              <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+              <i data-lucide="battery-full" class="w-4 h-4"></i>
+            </span>
+          </div>
+
+          <div class="px-5 pt-2 pb-3 flex items-center justify-between">
+            <button class="w-9 h-9 rounded-lg flex items-center justify-center hover:bg-slate-100">
+              <i data-lucide="chevron-left" class="w-5 h-5" style="color: var(--ink)"></i>
+            </button>
+            <div class="text-center">
+              <div class="text-[10px] uppercase tracking-wider font-semibold" style="color: var(--ink-soft)">Pending</div>
+              <div class="text-sm font-semibold tab" style="color: var(--ink)">1 of 4</div>
+            </div>
+            <button class="w-9 h-9 rounded-lg flex items-center justify-center hover:bg-slate-100">
+              <i data-lucide="more-horizontal" class="w-5 h-5" style="color: var(--ink)"></i>
+            </button>
+          </div>
+
+          <div class="px-5 pt-1 pb-3">
+            <h1 class="text-xl font-semibold tracking-tight" style="color: var(--ink)">Four waiting on you</h1>
+            <p class="text-xs mt-0.5" style="color: var(--ink-mid)">Swipe to confirm — or tap to edit</p>
+          </div>
+
+          <div class="px-5 mb-4 grid grid-cols-3 gap-2">
+            <div class="bg-white rounded-xl p-2.5 shadow-soft" style="border: 1px solid var(--border);">
+              <div class="text-[9px] uppercase tracking-wider font-semibold" style="color: var(--ink-soft)">Today</div>
+              <div class="text-sm font-semibold tab mt-0.5" style="color: var(--ink)">₹4,510</div>
+            </div>
+            <div class="bg-white rounded-xl p-2.5 shadow-soft" style="border: 1px solid var(--border);">
+              <div class="text-[9px] uppercase tracking-wider font-semibold" style="color: var(--personal-deep)">Personal</div>
+              <div class="text-sm font-semibold tab mt-0.5" style="color: var(--ink)">₹3,420</div>
+            </div>
+            <div class="bg-white rounded-xl p-2.5 shadow-soft" style="border: 1px solid var(--border);">
+              <div class="text-[9px] uppercase tracking-wider font-semibold" style="color: var(--business-deep)">Business</div>
+              <div class="text-sm font-semibold tab mt-0.5" style="color: var(--ink)">₹1,090</div>
+            </div>
+          </div>
+
+          <!-- STACK with butter tint -->
+          <div class="relative" style="height: 440px; padding: 0 24px;">
+
+            <div class="absolute card-peek" style="left: 38px; right: 38px; top: 0; height: 24px;"></div>
+            <div class="absolute card-peek" style="left: 32px; right: 32px; top: 8px; height: 28px;"></div>
+            <div class="absolute card-peek" style="left: 26px; right: 26px; top: 16px; height: 32px;"></div>
+
+            <!-- TOP CARD — butter yellow tint -->
+            <div class="absolute card-tint-butter"
+                 style="left: 24px; right: 24px; top: 28px; height: 400px;">
+
+              <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #F5DC8E 0%, #D9B847 100%); border-radius: 22px 22px 0 0; z-index: 2;"></div>
+
+              <div class="relative px-5 pt-5 pb-4" style="z-index: 3;">
+
+                <div class="flex items-start gap-3 mb-4">
+                  <div class="relative flex-shrink-0">
+                    <svg width="52" height="52" class="phase-ring">
+                      <circle cx="26" cy="26" r="22" stroke="rgba(217,184,71,0.22)" stroke-width="4" fill="none"/>
+                      <circle cx="26" cy="26" r="22" stroke="#7A9075" stroke-width="4" fill="none" stroke-dasharray="138" stroke-dashoffset="34.5" stroke-linecap="round"/>
+                    </svg>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                      <span class="halo-md halo-fuel">
+                        <i data-lucide="fuel" class="w-4 h-4"></i>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <h3 class="text-base font-semibold" style="color: var(--ink)">HP Petrol Pump</h3>
+                      <span class="text-[10px] font-medium px-2 py-0.5 rounded-full inline-flex items-center gap-1" style="background: #DDE5A6; color: var(--brand-deep); border: 1px solid var(--mint);">
+                        <span class="w-1.5 h-1.5 rounded-full" style="background: var(--brand-mid);"></span>Trusted
+                      </span>
+                    </div>
+                    <div class="text-[11px] mt-0.5" style="color: var(--ink-mid)">Fuel · ICICI ••4521 · 9:28 AM</div>
+                  </div>
+                </div>
+
+                <div class="mb-4 pb-4" style="border-bottom: 1px solid rgba(217,184,71,0.22);">
+                  <div class="text-[10px] uppercase tracking-wider font-semibold" style="color: var(--brand-soft)">You paid</div>
+                  <div class="flex items-baseline justify-between mt-0.5">
+                    <div class="text-3xl font-semibold tab tracking-tight" style="color: var(--ink)">₹670</div>
+                    <div class="text-right">
+                      <div class="text-[10px] uppercase tracking-wider font-semibold" style="color: var(--brand-soft)">Fuel budget</div>
+                      <div class="text-xs font-semibold tab" style="color: var(--ink-mid)">₹3,170<span style="color: var(--ink-faint)">/₹5,000</span></div>
+                    </div>
+                  </div>
+                  <div class="mt-2 h-1.5 rounded-full overflow-hidden" style="background: rgba(217,184,71,0.18); box-shadow: inset 0 1px 1px rgba(26,51,36,0.06);">
+                    <div class="h-full rounded-full" style="width: 63%; background: linear-gradient(180deg, #F5DC8E 0%, #D9B847 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);"></div>
+                  </div>
+                  <div class="text-[10px] font-medium mt-1.5" style="color: var(--brand-mid)">63% of monthly Fuel</div>
+                </div>
+
+                <div>
+                  <div class="text-[10px] uppercase tracking-wider font-semibold mb-1.5" style="color: var(--brand-soft)">Bucket</div>
+                  <div class="tactile-toggle">
+                    <button class="active">
+                      <span class="halo-sm halo-personal">
+                        <i data-lucide="user" class="w-3 h-3"></i>
+                      </span>
+                      Personal
+                    </button>
+                    <button>
+                      <span class="halo-sm halo-muted">
+                        <i data-lucide="briefcase" class="w-3 h-3"></i>
+                      </span>
+                      Business
+                    </button>
+                  </div>
+                </div>
+
+                <div class="mt-4 text-[10px] text-center font-medium" style="color: var(--brand-soft)">
+                  Tap card to edit
+                </div>
+              </div>
+            </div>
+
+            <div class="absolute" style="bottom: -8px; left: 50%; transform: translateX(-50%); display: flex; gap: 5px; z-index: 5;">
+              <span class="w-5 h-1.5 rounded-full" style="background: var(--brand-deep);"></span>
+              <span class="w-1.5 h-1.5 rounded-full" style="background: rgba(26,51,36,0.20);"></span>
+              <span class="w-1.5 h-1.5 rounded-full" style="background: rgba(26,51,36,0.20);"></span>
+              <span class="w-1.5 h-1.5 rounded-full" style="background: rgba(26,51,36,0.20);"></span>
+            </div>
+          </div>
+
+          <!-- Compact buttons R1 layout -->
+          <div class="absolute bottom-0 left-0 right-0 pb-7 pt-5">
+            <div class="flex items-center justify-center gap-3">
+              <button class="btn-icon-circle btn-quiet-circle">
+                <i data-lucide="x" class="w-4 h-4" style="color: var(--error)"></i>
+              </button>
+              <button class="btn-pill btn-primary">
+                <span class="halo-sm halo-mint">
+                  <i data-lucide="check" class="w-3 h-3" style="stroke-width: 2.5"></i>
+                </span>
+                Got it
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="mt-5 text-center">
+        <div class="text-sm font-semibold" style="color: var(--ink)">1. Pending stack</div>
+        <div class="text-xs mt-0.5" style="color: var(--ink-soft)">Butter tint inside · mint halo on CTA</div>
+      </div>
+    </div>
+
+    <!-- ===== SCREEN 2: CARD DETAIL ===== -->
+    <div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="home-indicator"></div>
+
+        <div class="screen">
+          <div class="status-bar">
+            <span class="tab">9:30</span>
+            <span class="flex items-center gap-1.5">
+              <i data-lucide="signal" class="w-3.5 h-3.5"></i>
+              <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+              <i data-lucide="battery-full" class="w-4 h-4"></i>
+            </span>
+          </div>
+
+          <div class="px-5 pt-2 pb-3 flex items-center justify-between">
+            <button class="w-9 h-9 rounded-lg flex items-center justify-center hover:bg-slate-100">
+              <i data-lucide="x" class="w-5 h-5" style="color: var(--ink)"></i>
+            </button>
+            <div class="text-sm font-semibold" style="color: var(--ink)">Edit transaction</div>
+            <button class="w-9 h-9 rounded-lg flex items-center justify-center hover:bg-slate-100">
+              <i data-lucide="trash-2" class="w-4 h-4" style="color: var(--error)"></i>
+            </button>
+          </div>
+
+          <div class="px-6 pb-4">
+            <div class="card-tint-butter p-5">
+              <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #F5DC8E 0%, #D9B847 100%); border-radius: 22px 22px 0 0; z-index: 2;"></div>
+              <div class="relative" style="z-index: 3;">
+                <div class="flex items-start gap-3 mb-4">
+                  <div class="relative flex-shrink-0">
+                    <svg width="56" height="56" class="phase-ring">
+                      <circle cx="28" cy="28" r="24" stroke="rgba(217,184,71,0.22)" stroke-width="4" fill="none"/>
+                      <circle cx="28" cy="28" r="24" stroke="#7A9075" stroke-width="4" fill="none" stroke-dasharray="150.8" stroke-dashoffset="37.7" stroke-linecap="round"/>
+                    </svg>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                      <span class="halo-lg halo-fuel">
+                        <i data-lucide="fuel" class="w-5 h-5"></i>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <h2 class="text-lg font-semibold" style="color: var(--ink)">HP Petrol Pump</h2>
+                      <span class="text-[10px] font-medium px-2 py-0.5 rounded-full inline-flex items-center gap-1" style="background: #DDE5A6; color: var(--brand-deep); border: 1px solid var(--mint);">
+                        <span class="w-1.5 h-1.5 rounded-full" style="background: var(--brand-mid);"></span>Trusted
+                      </span>
+                    </div>
+                    <div class="text-[11px] mt-0.5" style="color: var(--ink-mid)">Andheri W · 9:28 AM today</div>
+                  </div>
+                </div>
+                <div class="text-[10px] uppercase tracking-wider font-semibold" style="color: var(--brand-soft)">Amount</div>
+                <div class="flex items-baseline gap-2">
+                  <div class="text-3xl font-semibold tab tracking-tight" style="color: var(--ink)">₹670</div>
+                  <i data-lucide="pencil" class="w-3.5 h-3.5" style="color: var(--ink-faint)"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 mb-4">
+            <div class="text-[10px] uppercase tracking-wider font-semibold mb-2" style="color: var(--ink-soft)">Bucket</div>
+            <div class="tactile-toggle">
+              <button class="active">
+                <span class="halo-sm halo-personal"><i data-lucide="user" class="w-3 h-3"></i></span>
+                Personal
+              </button>
+              <button>
+                <span class="halo-sm halo-muted"><i data-lucide="briefcase" class="w-3 h-3"></i></span>
+                Business
+              </button>
+              <button>
+                <span class="halo-sm halo-muted"><i data-lucide="repeat" class="w-3 h-3"></i></span>
+                Bill back
+              </button>
+            </div>
+          </div>
+
+          <div class="px-6 mb-4">
+            <div class="text-[10px] uppercase tracking-wider font-semibold mb-2" style="color: var(--ink-soft)">Category</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button class="text-[11px] font-medium px-2.5 py-1 rounded-full inline-flex items-center gap-1.5 shadow-soft" style="background: var(--brand-deep); color: var(--mint);">
+                <i data-lucide="fuel" class="w-3 h-3"></i>
+                Fuel
+              </button>
+              <button class="text-[11px] font-medium px-2.5 py-1 rounded-full inline-flex items-center gap-1.5" style="background: white; border: 1px solid var(--border); color: var(--ink-mid);">
+                <i data-lucide="car" class="w-3 h-3"></i>
+                Transport
+              </button>
+              <button class="text-[11px] font-medium px-2.5 py-1 rounded-full inline-flex items-center gap-1.5" style="background: white; border: 1px solid var(--border); color: var(--ink-mid);">
+                <i data-lucide="utensils" class="w-3 h-3"></i>
+                Food
+              </button>
+              <button class="text-[11px] font-medium px-2.5 py-1 rounded-full inline-flex items-center gap-1.5" style="background: white; border: 1px solid var(--border); color: var(--ink-soft);">
+                <i data-lucide="plus" class="w-3 h-3"></i>
+                More
+              </button>
+            </div>
+          </div>
+
+          <!-- Mint-shifted glass-shine learning callout -->
+          <div class="px-6 mb-4">
+            <div class="glass-shine overflow-hidden">
+              <div class="relative px-4 py-3 z-10">
+                <div class="flex items-center gap-2 mb-2">
+                  <div class="w-7 h-7 rounded-full flex items-center justify-center" style="background: linear-gradient(180deg, #DDE5A6 0%, #C8D670 100%); box-shadow: 0 1px 2px rgba(164,177,78,0.45), inset 0 1px 0 rgba(255,255,255,0.4);">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5" style="color: var(--brand-deep)"></i>
+                  </div>
+                  <span class="text-[13px] font-semibold" style="color: var(--brand-deep)">Taco has learned HP Petrol</span>
+                  <span class="ml-auto text-[10px] font-semibold px-2 py-0.5 rounded-full" style="background: linear-gradient(180deg, #DDE5A6 0%, #C8D670 100%); color: var(--brand-deep); box-shadow: 0 1px 2px rgba(164,177,78,0.3);">14 silent</span>
+                </div>
+                <div class="flex items-center gap-1.5 mb-1.5">
+                  <span class="text-[9px] uppercase tracking-wider font-bold w-14" style="color: var(--mint-deeper)">Tier</span>
+                  <div class="flex-1 flex gap-1">
+                    <div style="height: 5px; flex: 1; background: linear-gradient(180deg, #DDE5A6 0%, #C8D670 100%); border-radius: 99px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);"></div>
+                    <div style="height: 5px; flex: 1; background: linear-gradient(180deg, #DDE5A6 0%, #C8D670 100%); border-radius: 99px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);"></div>
+                    <div style="height: 5px; flex: 1; background: linear-gradient(180deg, #C8D670 0%, #A4B14E 100%); border-radius: 99px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 0 8px rgba(164,177,78,0.5);"></div>
+                    <div style="height: 5px; flex: 1; background: rgba(127,138,56,0.18); border-radius: 99px;"></div>
+                  </div>
+                </div>
+                <div class="flex justify-between text-[9px] uppercase tracking-wider font-bold ml-[64px]" style="color: rgba(45,74,54,0.55);">
+                  <span>App</span>
+                  <span>Jrn</span>
+                  <span style="color: var(--brand-deep);">Trusted</span>
+                  <span>Mstr</span>
+                </div>
+                <div class="text-[11px] mt-2.5 leading-relaxed" style="color: rgba(26,51,36,0.78);">Next ₹500–₹800 will log silently. <button class="font-semibold hover:underline" style="color: var(--brand-deep)">Reset trust →</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="absolute bottom-0 left-0 right-0 pb-7 pt-4">
+            <div class="flex items-center justify-center">
+              <button class="btn-pill btn-primary" style="min-width: 180px;">
+                <span class="halo-sm halo-mint">
+                  <i data-lucide="check" class="w-3 h-3" style="stroke-width: 2.5"></i>
+                </span>
+                Save changes
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="mt-5 text-center">
+        <div class="text-sm font-semibold" style="color: var(--ink)">2. Card detail</div>
+        <div class="text-xs mt-0.5" style="color: var(--ink-soft)">Learning callout now in minty green</div>
+      </div>
+    </div>
+
+    <!-- ===== SCREEN 3: NOTIFICATION ===== -->
+    <div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="home-indicator"></div>
+
+        <div class="screen" style="background: linear-gradient(180deg, #1A3324 0%, #2D4A36 60%, #4F6B53 100%);">
+
+          <div class="status-bar dark">
+            <span class="tab">9:28</span>
+            <span class="flex items-center gap-1.5">
+              <i data-lucide="signal" class="w-3.5 h-3.5"></i>
+              <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+              <i data-lucide="battery-full" class="w-4 h-4"></i>
+            </span>
+          </div>
+
+          <div class="px-6 pt-6 pb-2" style="color: #DDE5A6;">
+            <div class="text-[13px] font-medium opacity-70 mb-1 tab">Saturday, 23 May</div>
+            <div class="text-[80px] font-semibold leading-none tracking-tight tab">9:28</div>
+          </div>
+
+          <div class="px-4 mt-10">
+            <div class="card-tint-butter overflow-hidden" style="border-radius: 20px;">
+              <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #F5DC8E 0%, #D9B847 100%); border-radius: 20px 20px 0 0; z-index: 2;"></div>
+
+              <div class="relative px-4 pt-3 pb-2 flex items-center gap-2" style="z-index: 3; border-bottom: 1px solid rgba(217,184,71,0.18);">
+                <div class="w-6 h-6 rounded-md flex items-center justify-center shadow-soft" style="background: linear-gradient(180deg, #DDE5A6 0%, #C8D670 100%);">
+                  <i data-lucide="receipt" class="w-3.5 h-3.5" style="color: var(--brand-deep)"></i>
+                </div>
+                <div class="flex-1 text-[11px] font-semibold" style="color: var(--ink-mid)">Taco</div>
+                <div class="text-[10px] tab" style="color: var(--ink-soft)">just now</div>
+              </div>
+
+              <div class="relative px-4 py-3 flex items-start gap-3" style="z-index: 3;">
+                <div class="relative flex-shrink-0">
+                  <svg width="44" height="44" class="phase-ring">
+                    <circle cx="22" cy="22" r="18" stroke="rgba(217,184,71,0.22)" stroke-width="3" fill="none"/>
+                    <circle cx="22" cy="22" r="18" stroke="#7A9075" stroke-width="3" fill="none" stroke-dasharray="113" stroke-dashoffset="28" stroke-linecap="round"/>
+                  </svg>
+                  <div class="absolute inset-0 flex items-center justify-center">
+                    <span class="halo-md halo-fuel" style="width: 28px; height: 28px;">
+                      <i data-lucide="fuel" class="w-3.5 h-3.5"></i>
+                    </span>
+                  </div>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap mb-0.5">
+                    <span class="text-sm font-semibold" style="color: var(--ink)">HP Petrol Pump</span>
+                    <span class="text-[10px] font-medium px-1.5 py-0.5 rounded-full" style="background: #DDE5A6; color: var(--brand-deep); border: 1px solid var(--mint);">Trusted</span>
+                  </div>
+                  <div class="text-[11px]" style="color: var(--ink-mid)">Fuel · ICICI ••4521</div>
+                  <div class="flex items-baseline gap-2 mt-1">
+                    <span class="text-lg font-semibold tab" style="color: var(--ink)">₹670</span>
+                    <span class="text-[10px] font-medium px-1.5 py-0.5 rounded inline-flex items-center gap-1" style="background: linear-gradient(180deg, #D9E2F2 0%, #C2D0E5 100%); color: var(--personal-deep); border: 1px solid var(--personal);">
+                      <i data-lucide="user" class="w-2.5 h-2.5"></i>Personal
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="relative px-3 pb-3 pt-2 flex items-center justify-center gap-2" style="z-index: 3; border-top: 1px solid rgba(217,184,71,0.18);">
+                <button class="btn-icon-circle btn-quiet-circle" style="width: 32px; height: 32px;">
+                  <i data-lucide="x" class="w-3.5 h-3.5" style="color: var(--error)"></i>
+                </button>
+                <button class="btn-pill btn-primary" style="height: 32px; padding: 0 14px; font-size: 12px;">
+                  <span class="halo-sm halo-mint" style="width: 16px; height: 16px;">
+                    <i data-lucide="check" class="w-2.5 h-2.5" style="stroke-width: 2.5"></i>
+                  </span>
+                  Got it
+                </button>
+                <button class="btn-icon-circle btn-quiet-circle" style="width: 32px; height: 32px;">
+                  <i data-lucide="layers" class="w-3.5 h-3.5" style="color: var(--ink-mid)"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-2 rounded-xl px-3 py-2.5 flex items-center gap-2.5" style="background: rgba(221,229,166,0.12); backdrop-filter: blur(12px); border: 1px solid rgba(221,229,166,0.20);">
+              <div class="w-5 h-5 rounded-md flex items-center justify-center" style="background: linear-gradient(180deg, #DDE5A6 0%, #C8D670 100%);">
+                <i data-lucide="receipt" class="w-3 h-3" style="color: var(--brand-deep)"></i>
+              </div>
+              <div class="flex-1 text-[11px]" style="color: #E5EFA8;">
+                <div class="font-semibold">Taco · 2h ago</div>
+                <div class="opacity-70">3 transactions still waiting</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="absolute" style="bottom: 32px; left: 0; right: 0; text-align: center;">
+            <div class="text-[11px] font-medium" style="color: rgba(221,229,166,0.55);">
+              Hold Got it to confirm without unlocking
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="mt-5 text-center">
+        <div class="text-sm font-semibold" style="color: var(--ink)">3. Lock-screen notification</div>
+        <div class="text-xs mt-0.5" style="color: var(--ink-soft)">Forest dark surface · mint app icon</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Category tints gallery -->
+  <section class="bg-white rounded-2xl border shadow-soft p-6 mb-8" style="border-color: var(--border);">
+    <div class="mb-5">
+      <h2 class="text-xl font-semibold tracking-tight" style="color: var(--ink)">Category tint variants</h2>
+      <p class="text-sm mt-1" style="color: var(--ink-mid)">Each category gets its own internal tint matching its semantic. Same construction, different palette.</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div>
+        <div class="card-tint-butter" style="height: 100px; position: relative;">
+          <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #F5DC8E 0%, #D9B847 100%); border-radius: 22px 22px 0 0;"></div>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <span class="halo-md halo-fuel"><i data-lucide="fuel" class="w-4 h-4"></i></span>
+          </div>
+        </div>
+        <div class="text-[12px] font-semibold mt-2" style="color: var(--ink)">Fuel · butter</div>
+      </div>
+      <div>
+        <div class="card-tint-mint" style="height: 100px; position: relative;">
+          <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #DDE5A6 0%, #C8D670 100%); border-radius: 22px 22px 0 0;"></div>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <span class="halo-md halo-mint"><i data-lucide="utensils" class="w-4 h-4"></i></span>
+          </div>
+        </div>
+        <div class="text-[12px] font-semibold mt-2" style="color: var(--ink)">Food · mint</div>
+      </div>
+      <div>
+        <div class="card-tint-blue" style="height: 100px; position: relative;">
+          <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #C2D0E5 0%, #A7B8D9 100%); border-radius: 22px 22px 0 0;"></div>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <span class="halo-md halo-personal"><i data-lucide="car" class="w-4 h-4"></i></span>
+          </div>
+        </div>
+        <div class="text-[12px] font-semibold mt-2" style="color: var(--ink)">Transport · dusty blue</div>
+      </div>
+      <div>
+        <div class="card-tint-rose" style="height: 100px; position: relative;">
+          <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #E5B8B5 0%, #C28B7A 100%); border-radius: 22px 22px 0 0;"></div>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <span class="halo-md halo-rose"><i data-lucide="shopping-bag" class="w-4 h-4"></i></span>
+          </div>
+        </div>
+        <div class="text-[12px] font-semibold mt-2" style="color: var(--ink)">Shopping · dusty rose</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="demo-box mb-6">
+    <h4>The palette logic</h4>
+    <ul class="space-y-1">
+      <li>· <b>Forest green</b> carries text and depth — same role slate-900 had in CCV.</li>
+      <li>· <b>Minty yellow-green</b> is the one and only saturated accent — small doses where they matter: CTAs, halos, header app icon, learning callout.</li>
+      <li>· <b>Butter yellow</b> is the warm highlight — Fuel category tint, progress bars, status warning. Pairs naturally with mint.</li>
+      <li>· <b>Dusty blue + sage green</b> are the bucket identities — soft, distinguishable, not loud.</li>
+      <li>· <b>Pure white background</b> with sage-tinted card borders + brand-warm shadows — gives clear card vs canvas distinction without going slate.</li>
+      <li>· <b>What survived from v0.7</b>: card structure, internal-tint pattern, tactile toggle, glass-shine learning callout, compact R1 button layout. Only the colors changed.</li>
+    </ul>
+  </div>
+
+  <div class="text-center text-[11px]" style="color: var(--ink-soft);">
+    v0.8 · 23 May 2026 · pure white · minty yellow-green · butter yellow · forest green
+  </div>
+
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => { lucide.createIcons(); });
+</script>
+
+</body>
+</html>
